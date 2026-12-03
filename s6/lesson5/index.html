@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS 2C_S6_Lesson 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.2.2"></script>
+<style>
+*, body, html, button, span, h1, h2, h3, p, div, input, select, textarea { font-family: 'Quicksand', sans-serif; font-weight: 600; }
+h1, h2, h3, .font-heading { font-family: 'Fredoka', sans-serif; }
+.perspective { perspective: 1000px; }
+.backface-hidden { backface-visibility: hidden; }
+.card-inner { transition: transform 0.5s; transform-style: preserve-3d; }
+.card-flipped { transform: rotateY(180deg); }
+.disabled-tab { opacity: 0.4; cursor: not-allowed !important; pointer-events: none; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-5px)} 40%,80%{transform:translateX(5px)} }
+.shake { animation: shake 0.4s ease-in-out; }
+.audio-btn { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:999px; background:#D1FAE5; color:#065F46; font-size:11px; cursor:pointer; border:1px solid #A7F3D0; flex-shrink:0; }
+.audio-btn:hover { background:#A7F3D0; }
+.grp td { background:#D1FAE5; color:#065F46; font-weight:800; padding:8px 14px; }
+.opt { padding:11px 14px; border-radius:14px; border:2px solid #A7F3D0; background:#fff; font-size:0.9rem; font-weight:700; color:#064E3B; cursor:pointer; }
+.opt:hover { background:#ECFDF5; }
+.opt.sel { border-color:#F59E0B; background:#FEF3C7; }
+.opt.right { border-color:#10B981; background:#D1FAE5; color:#065F46; pointer-events:none; }
+.opt.bad { border-color:#F43F5E; background:#FFE4E6; color:#9F1239; }
+.tile { width:42px; height:42px; border:2px solid #A7F3D0; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.15rem; text-transform:uppercase; color:#064E3B; background:#fff; }
+.tile.g { background:#10B981; border-color:#10B981; color:#fff; }
+.tile.y { background:#F59E0B; border-color:#F59E0B; color:#fff; }
+.tile.x { background:#94A3B8; border-color:#94A3B8; color:#fff; }
+.gapbtn { display:inline-block; min-width:110px; padding:0 10px; border-bottom:3px dashed #F59E0B; color:#92400E; font-weight:800; text-align:center; cursor:pointer; background:transparent; }
+.gapbtn.filled { background:#FEF3C7; border-bottom-style:solid; border-radius:6px; }
+.gapbtn.ok { background:#D1FAE5; border-bottom-color:#10B981; color:#065F46; }
+.gapbtn.no { background:#FFE4E6; border-bottom-color:#F43F5E; color:#9F1239; }
+.chip { display:inline-block; font-size:0.78rem; font-weight:700; padding:4px 11px; border-radius:999px; background:#F1F5F9; color:#64748B; border:1px solid #E2E8F0; margin:2px; }
+.chip.on { background:#D1FAE5; color:#047857; border-color:#6EE7B7; }
+.wchip { display:inline-block; font-size:0.85rem; font-weight:800; padding:6px 14px; border-radius:999px; background:#fff; color:#064E3B; border:2px solid #A7F3D0; margin:3px; cursor:pointer; }
+.wchip:hover { background:#ECFDF5; }
+.wchip.sel { background:#FEF3C7; border-color:#F59E0B; }
+.wchip.used { opacity:.35; pointer-events:none; }
+</style>
+</head>
+<body class="bg-[#F3FBF7] text-slate-700 min-h-screen flex flex-col selection:bg-emerald-200 pb-12">
+
+<header class="bg-gradient-to-r from-[#D1FAE5] via-[#FEF9C3] to-[#FCE7F3] border-b-4 border-dashed border-emerald-300 shadow-sm p-6 text-center rounded-b-3xl">
+<h1 class="text-3xl md:text-4xl font-black tracking-wide drop-shadow-sm text-emerald-950">👗 IELTS 2C_S6_Lesson 5</h1>
+</header>
+
+<div class="max-w-5xl w-full mx-auto px-4 mt-6">
+<div class="flex bg-emerald-100/70 p-1.5 rounded-2xl border border-emerald-200 shadow-inner overflow-x-auto">
+<button onclick="switchTab('reference')" id="btn-reference" class="tab-btn flex-1 py-3 px-2 text-xs md:text-sm font-black rounded-xl text-center bg-white text-emerald-700 shadow-sm transition cursor-pointer whitespace-nowrap">📚 Vocab Bank</button>
+<button onclick="switchTab('flashcard')" id="btn-flashcard" class="tab-btn flex-1 py-3 px-2 text-xs md:text-sm font-black rounded-xl text-center text-slate-500 transition cursor-pointer whitespace-nowrap">🎴 Flashcards</button>
+<button onclick="switchTab('game')" id="btn-game" class="tab-btn disabled-tab flex-1 py-3 px-2 text-xs md:text-sm font-black rounded-xl text-center text-slate-500 transition whitespace-nowrap">🧩 Word Games</button>
+<button onclick="switchTab('writing')" id="btn-writing" class="tab-btn disabled-tab flex-1 py-3 px-2 text-xs md:text-sm font-black rounded-xl text-center text-slate-500 transition whitespace-nowrap">✍️ Speak &amp; Write</button>
+<button onclick="switchTab('summary')" id="btn-summary" class="tab-btn disabled-tab flex-1 py-3 px-2 text-xs md:text-sm font-black rounded-xl text-center text-slate-500 transition whitespace-nowrap">🎉 Completion</button>
+</div>
+</div>
+
+<main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+<!-- TAB 1: VOCAB BANK -->
+<section id="tab-reference" class="tab-content block space-y-6">
+<div class="bg-white p-6 rounded-3xl border border-emerald-100 shadow-sm space-y-4">
+<div class="flex justify-between items-center flex-wrap gap-2">
+<h2 class="text-2xl font-black text-emerald-950 font-heading">📖 Vocabulary Table</h2>
+<span id="item-count" class="text-xs bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full font-bold"></span>
+</div>
+<div class="overflow-x-auto rounded-2xl border border-emerald-100 max-h-[600px]">
+<table class="w-full text-left border-collapse bg-white">
+<thead class="sticky top-0 bg-emerald-50/95 border-b border-emerald-200 text-emerald-900 text-xs uppercase tracking-wider font-black z-10">
+<tr><th class="p-3.5">Vocabulary</th><th class="p-3.5">Pronunciation</th><th class="p-3.5">Meaning</th><th class="p-3.5">Tiếng Việt</th><th class="p-3.5">Example Sentence</th></tr>
+</thead>
+<tbody id="reference-table-body" class="divide-y divide-emerald-50 text-xs md:text-sm"></tbody>
+</table>
+</div>
+<div class="text-center pt-2">
+<button onclick="switchTab('flashcard')" class="px-8 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl text-sm shadow-sm transition cursor-pointer">Start Flashcards ➔</button>
+</div>
+</div>
+</section>
+
+<!-- TAB 2: FLASHCARDS -->
+<section id="tab-flashcard" class="tab-content hidden space-y-6">
+<div class="bg-white p-4 rounded-2xl border-2 border-dashed border-emerald-300 shadow-sm flex justify-between items-center flex-wrap gap-2">
+<div class="text-sm font-black text-slate-600">Remaining Queue: <span id="queue-text" class="text-emerald-600 font-extrabold">0 cards</span></div>
+<div class="w-full sm:w-1/3 bg-slate-100 h-4 rounded-full overflow-hidden p-0.5 border border-slate-200">
+<div id="progress-bar" class="bg-gradient-to-r from-emerald-400 to-amber-300 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+</div>
+<button onclick="resetProgress()" class="text-xs text-emerald-600 hover:underline font-black cursor-pointer">🔄 Reset Session</button>
+</div>
+
+<div id="flashcard-container" class="space-y-6">
+<div id="card-arena" class="perspective w-full max-w-md mx-auto h-[420px] cursor-pointer">
+<div id="flashcard-inner" onclick="flipCard()" class="card-inner w-full h-full relative border-4 border-emerald-300 rounded-3xl shadow-md bg-white">
+<div class="backface-hidden absolute inset-0 p-6 flex flex-col justify-between items-center text-center bg-emerald-50/50 rounded-[20px]">
+<span class="text-xs font-black text-emerald-700 uppercase tracking-widest bg-emerald-100/80 px-4 py-1.5 rounded-full">Meaning</span>
+<div class="space-y-3 my-auto w-full">
+<h3 id="f-prompt" class="text-lg md:text-xl font-black text-emerald-950 px-2 leading-snug"></h3>
+<p id="f-vn" class="text-sm text-slate-500 font-medium px-3"></p>
+</div>
+<p class="text-xs text-emerald-600 font-black">👉 Tap card to reveal vocabulary 👈</p>
+</div>
+<div class="backface-hidden w-full h-full absolute inset-0 p-6 flex flex-col justify-between bg-slate-800 text-white rounded-[22px]" style="transform: rotateY(180deg);">
+<span class="text-xs font-black text-emerald-300 uppercase tracking-widest bg-slate-700/80 px-4 py-1.5 rounded-full w-max mx-auto">Target Vocabulary</span>
+<div class="my-auto space-y-3 text-center">
+<h2 id="b-answer" class="text-2xl md:text-3xl font-black text-amber-300"></h2>
+<div class="space-y-2 border-t border-slate-700 pt-3">
+<div class="flex justify-center items-center space-x-2">
+<span id="b-ipa" class="text-emerald-300 font-bold text-sm font-mono"></span>
+<button onclick="speakIdx(currentCardIdx, event)" class="w-7 h-7 bg-emerald-900 hover:bg-emerald-800 text-emerald-100 rounded-full transition flex items-center justify-center text-xs cursor-pointer shadow-sm">🔊</button>
+</div>
+<p id="b-example" class="text-slate-300 text-xs px-2 font-medium leading-relaxed"></p>
+</div>
+</div>
+<p class="text-xs text-center text-slate-400 font-bold">Rate your recall difficulty 👇</p>
+</div>
+</div>
+</div>
+
+<div class="w-full max-w-md mx-auto bg-white p-4 rounded-2xl border border-emerald-100 shadow-sm grid grid-cols-4 gap-2">
+<button onclick="handleAnkiAction('again')" class="p-2 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl text-center transition cursor-pointer"><span class="block text-xs font-black text-rose-600">Again</span><span class="text-[10px] text-rose-400 font-bold block mt-0.5">&lt; 1m</span></button>
+<button onclick="handleAnkiAction('hard')" class="p-2 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-xl text-center transition cursor-pointer"><span class="block text-xs font-black text-amber-600">Hard</span><span class="text-[10px] text-amber-400 font-bold block mt-0.5">10m</span></button>
+<button onclick="handleAnkiAction('good')" class="p-2 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl text-center transition cursor-pointer"><span class="block text-xs font-black text-emerald-600">Good</span><span class="text-[10px] text-emerald-500 font-bold block mt-0.5">1d</span></button>
+<button onclick="handleAnkiAction('easy')" class="p-2 bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-xl text-center transition shadow-sm cursor-pointer"><span class="block text-xs font-black text-sky-600">Easy</span><span class="text-[10px] text-sky-500 font-bold block mt-0.5">4d</span></button>
+</div>
+</div>
+
+<div id="flashcard-success-box" class="max-w-md mx-auto bg-emerald-50 border-4 border-emerald-300 p-6 rounded-3xl text-center space-y-4 hidden shadow-sm">
+<span class="text-5xl block animate-bounce">🌟👗🎉</span>
+<h4 class="text-2xl font-heading font-black text-emerald-900">Flashcards Mastered!</h4>
+<p id="flash-done-text" class="text-sm text-slate-700 font-medium leading-relaxed"></p>
+<button onclick="unlockAndGo('game')" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl shadow-md transition cursor-pointer text-sm tracking-wide">Start Word Games ➔</button>
+</div>
+</section>
+
+<!-- TAB 3: WORD GAMES -->
+<section id="tab-game" class="tab-content hidden space-y-6">
+<div class="bg-white p-6 rounded-3xl border border-emerald-100 shadow-sm space-y-5">
+<div class="flex justify-between items-center border-b border-emerald-50 pb-3 flex-wrap gap-2">
+<div>
+<h3 class="text-xl font-heading font-black text-emerald-950">🧩 Word Games</h3>
+<p class="text-xs text-slate-500 mt-0.5">4 rounds, 4 different games. Finish a round to unlock the next one.</p>
+</div>
+<div id="round-pills" class="flex items-center gap-2 flex-wrap"></div>
+</div>
+<div id="round-area"></div>
+<div class="text-center">
+<button id="round-next-btn" onclick="nextRound()" class="hidden px-8 py-3 bg-amber-500 hover:bg-amber-600 text-white font-black rounded-xl text-sm shadow-sm transition cursor-pointer">Next Round ➔</button>
+</div>
+</div>
+<div id="games-success-box" class="max-w-md mx-auto bg-emerald-50 border-4 border-emerald-300 p-6 rounded-3xl text-center space-y-4 hidden shadow-sm">
+<span class="text-5xl block animate-bounce">🧩🏆✨</span>
+<h4 class="text-2xl font-heading font-black text-emerald-900">All 4 Rounds Completed!</h4>
+<p id="games-summary" class="text-sm text-slate-700 font-medium leading-relaxed"></p>
+<button onclick="unlockAndGo('writing')" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl shadow-md transition cursor-pointer text-sm tracking-wide">Start Speak &amp; Write ➔</button>
+</div>
+</section>
+
+<!-- TAB 4: SPEAK AND WRITE -->
+<section id="tab-writing" class="tab-content hidden space-y-6">
+<div class="bg-white p-6 rounded-3xl border border-emerald-100 shadow-sm space-y-3">
+<h3 class="text-xl font-black text-emerald-950 font-heading">Speak &amp; Write</h3>
+<p class="text-xs text-slate-600 font-bold leading-relaxed">Plan your spoken answers in writing. Write 5 to 7 short sentences for each task. Use the vocabulary chips. They turn green when you use them. Reach the minimum words in all 3 tasks to unlock the suggested answers, then say your answers aloud to a partner.</p>
+</div>
+<div id="writing-container" class="space-y-4"></div>
+<div class="bg-white p-6 rounded-3xl border border-emerald-100 shadow-sm space-y-4">
+<button id="writing-model-btn" onclick="toggleWritingModel()" disabled class="text-xs text-slate-400 font-black cursor-not-allowed">👁️ Finish all 3 tasks first to unlock suggested answers</button>
+<div id="writing-model-box" class="hidden space-y-4 text-xs md:text-sm text-slate-700 font-medium bg-emerald-50 border border-emerald-200 p-4 rounded-2xl leading-relaxed"></div>
+<div class="text-center pt-2">
+<button onclick="unlockAndGo('summary')" class="px-8 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl text-sm shadow-md transition cursor-pointer">Finish &amp; Go to Summary ➔</button>
+</div>
+</div>
+</section>
+
+<!-- TAB 5: COMPLETION -->
+<section id="tab-summary" class="tab-content hidden space-y-6">
+<div class="max-w-2xl mx-auto bg-white border-4 border-emerald-200 p-8 rounded-3xl space-y-6 shadow-xl text-center">
+<div class="space-y-2">
+<span class="text-6xl block animate-bounce">🎓👗🎭</span>
+<h3 class="text-3xl font-heading font-black text-emerald-950">Congratulations!</h3>
+<p class="text-sm text-slate-600 font-bold">You have completed <span class="text-emerald-600 font-black">IELTS 2C_S6_Lesson 5</span>.</p>
+</div>
+<div class="bg-emerald-50/60 p-5 rounded-2xl border border-emerald-200 space-y-3 text-left">
+<h4 class="text-base font-black text-emerald-900 border-b border-emerald-200 pb-2">💡 Key Takeaways</h4>
+<ul class="space-y-2.5 text-xs md:text-sm text-slate-700 font-bold">
+<li class="flex items-start gap-2"><span class="text-emerald-600 font-black">1.</span><span><b>Special events (speaking):</b> inseparable, tie the knot, exchange vows, walk down the aisle, burst into tears, pull yourself together, overwhelmed with happiness, cherish the memory, significant, appreciate, make a wish, practical, customary, lavish, commemorate.</span></li>
+<li class="flex items-start gap-2"><span class="text-emerald-600 font-black">2.</span><span><b>Fashion and luxury (reading):</b> haute couture, hand-stitching, clientele, exclusivity, glamour, lucrative, colossal, prosperity, fragrance, boast, roll out, on the whims of.</span></li>
+<li class="flex items-start gap-2"><span class="text-emerald-600 font-black">3.</span><span><b>Reactions and opinions (reading):</b> outraged, outcry, bizarre, ridiculous, nonsensical, resist, assure, prevailing, buoyancy, topsy-turvy world, surreal world.</span></li>
+<li class="flex items-start gap-2"><span class="text-emerald-600 font-black">4.</span><span><b>Art, theatre and fame (reading):</b> top the bill, revival, masterpiece, immortalise, blood-and-thunder melodrama, cultivate an image, a collective gasp, astonishing, extraordinary, intricate, extravagant, ruthlessly, surmount, cumulative effects, fragile.</span></li>
+</ul>
+</div>
+<div class="text-center pt-2">
+<button onclick="location.reload()" class="px-8 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl shadow-md transition cursor-pointer text-sm">🔄 Restart Lesson</button>
+</div>
+</div>
+</section>
+
+</main>
+
+<script>
+const groups = [
+["Special events (speaking)", [
+{ w: "inseparable", ipa: "/ɪnˈsepərəbl/", en: "always together; very close", vn: "không thể tách rời, thân thiết như hình với bóng", ex: "My sister and I have been inseparable since we were children." },
+{ w: "tie the knot", ipa: "/taɪ ðə nɒt/", en: "to get married (informal)", vn: "kết hôn", ex: "My cousin is going to tie the knot next spring." },
+{ w: "exchange vows", ipa: "/ɪksˈtʃeɪndʒ vaʊz/", en: "to make serious promises to each other at a wedding", vn: "trao lời thề nguyện", ex: "The couple exchanged vows in front of their families." },
+{ w: "walk down the aisle", ipa: "/wɔːk daʊn ði aɪl/", en: "to walk to the front of a church or hall at a wedding", vn: "bước vào lễ đường", ex: "Her father walked her down the aisle." },
+{ w: "burst into tears", ipa: "/bɜːst ˈɪntə tɪəz/", en: "to suddenly start crying", vn: "bật khóc", ex: "She burst into tears when she saw her sister in a wedding dress." },
+{ w: "pull yourself together", ipa: "/pʊl jɔːˈself təˈɡeðə/", en: "to control your emotions and calm down", vn: "lấy lại bình tĩnh", ex: "I tried to pull myself together before I gave my speech." },
+{ w: "overwhelmed with happiness", ipa: "/ˌəʊvəˈwelmd wɪð ˈhæpinəs/", en: "so happy that you can hardly speak", vn: "ngập tràn hạnh phúc", ex: "I was overwhelmed with happiness when the couple thanked me." },
+{ w: "cherish the memory", ipa: "/ˈtʃerɪʃ ðə ˈmeməri/", en: "to keep a special memory safe in your mind", vn: "trân trọng kỷ niệm", ex: "I will always cherish the memory of that day." },
+{ w: "significant", ipa: "/sɪɡˈnɪfɪkənt/", en: "important", vn: "quan trọng, có ý nghĩa", ex: "Birthdays are significant because they bring families together." },
+{ w: "appreciate", ipa: "/əˈpriːʃieɪt/", en: "to be grateful for someone or something; to value", vn: "biết ơn, trân trọng", ex: "I give small gifts to show that I appreciate my friends." },
+{ w: "make a wish", ipa: "/meɪk ə wɪʃ/", en: "to silently hope for something, for example before blowing out candles", vn: "ước một điều ước", ex: "Children make a wish and blow out the candles on their cake." },
+{ w: "practical", ipa: "/ˈpræktɪkl/", en: "useful in real life", vn: "thiết thực, hữu dụng", ex: "I prefer to give practical gifts, such as pens or notebooks." },
+{ w: "customary", ipa: "/ˈkʌstəməri/", en: "usual and expected in a culture", vn: "theo phong tục, thông lệ", ex: "It is customary to send cards at the end of the year." },
+{ w: "lavish", ipa: "/ˈlævɪʃ/", en: "very generous, expensive and impressive", vn: "xa hoa, thịnh soạn", ex: "My mother prepares a lavish dinner for the holiday." },
+{ w: "commemorate", ipa: "/kəˈmeməreɪt/", en: "to remember an important person or event with a special celebration", vn: "tưởng nhớ, kỷ niệm", ex: "The holiday commemorates the Hung Kings." }
+]],
+["Reading: fashion and luxury (Workbook Unit 8)", [
+{ w: "topsy-turvy world", ipa: "/ˌtɒpsi ˈtɜːvi wɜːld/", en: "a situation where everything is confused or in the wrong order", vn: "thế giới đảo lộn, lộn xộn", ex: "After the pandemic, many people felt they were living in a topsy-turvy world." },
+{ w: "haute couture", ipa: "/ˌəʊt kuːˈtjʊə/", en: "expensive, fashionable clothes made by hand for individual customers", vn: "thời trang cao cấp (thiết kế riêng, thủ công, rất đắt)", ex: "Haute couture dresses can take months to make." },
+{ w: "prevailing", ipa: "/prɪˈveɪlɪŋ/", en: "most common or widely accepted at a particular time", vn: "thịnh hành, phổ biến", ex: "The prevailing view is that fashion should be affordable." },
+{ w: "buoyancy", ipa: "/ˈbɔɪənsi/", en: "the ability of a market or economy to stay strong; cheerfulness", vn: "sự lạc quan, sức sống, khả năng phục hồi của thị trường", ex: "The buoyancy of the luxury market surprised many experts." },
+{ w: "assure", ipa: "/əˈʃɔː/", en: "to tell someone confidently that something is true", vn: "đảm bảo, cam đoan", ex: "The manager assured us that the dress would arrive on time." },
+{ w: "boast", ipa: "/bəʊst/", en: "(of a place or thing) to have something impressive", vn: "tự hào có, sở hữu", ex: "The hotel boasts a ballroom with a crystal chandelier." },
+{ w: "bizarre", ipa: "/bɪˈzɑː/", en: "very strange and unusual", vn: "kỳ lạ, khác thường", ex: "The designer's bizarre hat made everyone stare." },
+{ w: "outraged", ipa: "/ˈaʊtreɪdʒd/", en: "extremely angry and shocked", vn: "phẫn nộ, tức giận", ex: "Customers were outraged by the high prices." },
+{ w: "hand-stitching", ipa: "/ˌhænd ˈstɪtʃɪŋ/", en: "sewing that is done by hand, not by machine", vn: "khâu tay", ex: "The hand-stitching on the gown took several weeks." },
+{ w: "outcry", ipa: "/ˈaʊtkraɪ/", en: "a strong public protest", vn: "sự phản đối, sự phẫn nộ công khai", ex: "The new tax caused a public outcry." },
+{ w: "surreal world", ipa: "/səˈriːəl wɜːld/", en: "a strange, dreamlike situation that seems unreal", vn: "thế giới siêu thực, kỳ lạ", ex: "Walking into the palace felt like entering a surreal world." },
+{ w: "peculiar mystique", ipa: "/pɪˈkjuːliə mɪˈstiːk/", en: "a strange, special quality of mystery that attracts people", vn: "vẻ huyền bí đặc biệt", ex: "The old fashion house has a peculiar mystique." },
+{ w: "lucrative", ipa: "/ˈluːkrətɪv/", en: "producing a lot of money", vn: "sinh lợi cao", ex: "Designing luxury bags is a lucrative business." },
+{ w: "colossal", ipa: "/kəˈlɒsl/", en: "extremely large", vn: "khổng lồ", ex: "The company made a colossal profit last year." },
+{ w: "clientele", ipa: "/ˌkliːɒnˈtel/", en: "the customers of a shop, restaurant or business", vn: "nhóm khách hàng quen, khách hàng chính", ex: "The shop has a wealthy international clientele." },
+{ w: "on the whims of", ipa: "/ɒn ðə wɪmz əv/", en: "depending on the sudden, unpredictable wishes of someone", vn: "phụ thuộc vào ý thích thất thường của", ex: "Fashion often depends on the whims of a few designers." },
+{ w: "prosperity", ipa: "/prɒˈsperəti/", en: "a state of being successful and rich", vn: "sự thịnh vượng", ex: "The festival is a symbol of peace and prosperity." },
+{ w: "fragrance", ipa: "/ˈfreɪɡrəns/", en: "a pleasant smell; perfume", vn: "hương thơm", ex: "The shop is famous for its flower fragrance." },
+{ w: "whiff", ipa: "/wɪf/", en: "a brief smell of something", vn: "một thoáng mùi", ex: "I caught a whiff of fresh bread from the kitchen." },
+{ w: "glamour", ipa: "/ˈɡlæmə/", en: "the attractive, exciting quality of luxury and fame", vn: "sự hào nhoáng, quyến rũ", ex: "People love the glamour of red-carpet events." },
+{ w: "exclusivity", ipa: "/ˌeksklʊˈsɪvəti/", en: "the quality of being available only to a few rich or special people", vn: "tính độc quyền, sự dành riêng cho số ít", ex: "The brand protects its exclusivity by making only a few items." },
+{ w: "resist", ipa: "/rɪˈzɪst/", en: "to fight against something; to stop yourself from doing something", vn: "chống lại, cưỡng lại", ex: "I could not resist buying the shoes." },
+{ w: "dropping dead", ipa: "/ˈdrɒpɪŋ ded/", en: "dying suddenly and immediately; (informal) used for emphasis", vn: "chết ngay lập tức, hoàn toàn", ex: "Some workers were close to dropping dead from exhaustion." },
+{ w: "ridiculous", ipa: "/rɪˈdɪkjələs/", en: "so silly that it makes people laugh", vn: "lố bịch, nực cười", ex: "Spending a month's salary on a scarf seems ridiculous." },
+{ w: "nonsensical", ipa: "/nɒnˈsensɪkl/", en: "having no meaning; not sensible", vn: "vô nghĩa, phi lý", ex: "The rule seemed nonsensical to everyone." },
+{ w: "roll out", ipa: "/ˈrəʊl aʊt/", en: "to introduce a new product or service", vn: "tung ra, giới thiệu (sản phẩm mới)", ex: "The brand will roll out a new collection in spring." },
+{ w: "losses roll in", ipa: "/ˈlɒsɪz rəʊl ɪn/", en: "losses keep arriving one after another", vn: "thua lỗ liên tiếp xảy ra", ex: "After the failed launch, the losses began to roll in." }
+]],
+["Reading: art, theatre and fame (Student's Book Unit 8)", [
+{ w: "astonishing", ipa: "/əˈstɒnɪʃɪŋ/", en: "extremely surprising", vn: "đáng kinh ngạc, đáng ngạc nhiên", ex: "The singer's voice was astonishing." },
+{ w: "intricate", ipa: "/ˈɪntrɪkət/", en: "having many small parts or details", vn: "phức tạp, tinh xảo", ex: "The box was covered in intricate carvings." },
+{ w: "revival", ipa: "/rɪˈvaɪvl/", en: "a new performance of an old play; a return to popularity", vn: "sự phục hồi, sự tái diễn (vở kịch, tác phẩm)", ex: "The theatre is staging a revival of a classic play." },
+{ w: "top the bill", ipa: "/tɒp ðə bɪl/", en: "to be the main performer in a show", vn: "đóng vai chính, được quảng bá là tiết mục chính", ex: "A famous actress topped the bill at the festival." },
+{ w: "cultivate (sb's image)", say: "cultivate", ipa: "/ˈkʌltɪveɪt/", en: "to deliberately develop a particular image", vn: "xây dựng, trau chuốt hình ảnh (của ai đó)", ex: "She cultivated an image as a serious artist." },
+{ w: "banquet", ipa: "/ˈbæŋkwɪt/", en: "a large formal meal for many people", vn: "yến tiệc, tiệc lớn", ex: "The wedding banquet lasted for four hours." },
+{ w: "a collective gasp", ipa: "/ə kəˈlektɪv ɡɑːsp/", en: "a sudden breath taken in by many people together in surprise", vn: "tiếng thốt lên ngạc nhiên đồng loạt", ex: "There was a collective gasp when the curtain rose." },
+{ w: "extraordinary", ipa: "/ɪkˈstrɔːdnri/", en: "very unusual or remarkable", vn: "phi thường, đặc biệt", ex: "She showed extraordinary courage." },
+{ w: "emerald", ipa: "/ˈemərəld/", en: "a bright green colour or a green gem", vn: "màu xanh lục bảo, ngọc lục bảo", ex: "She wore an emerald ring." },
+{ w: "tapering sleeves", ipa: "/ˈteɪpərɪŋ sliːvz/", en: "sleeves that become gradually narrower toward the wrist", vn: "tay áo thu nhỏ dần về phía cổ tay", ex: "The jacket has tapering sleeves." },
+{ w: "surmount", ipa: "/səˈmaʊnt/", en: "to overcome a difficulty or obstacle", vn: "vượt qua (khó khăn, trở ngại)", ex: "He surmounted many problems to become a designer." },
+{ w: "glisten", ipa: "/ˈɡlɪsn/", en: "to shine because of a wet or shiny surface", vn: "lấp lánh, sáng long lanh", ex: "Her eyes glistened with tears." },
+{ w: "gown", ipa: "/ɡaʊn/", en: "a long, formal dress for a special occasion", vn: "váy dài trang trọng (thường mặc trong các dịp đặc biệt)", ex: "She wore a black evening gown." },
+{ w: "extravagant", ipa: "/ɪkˈstrævəɡənt/", en: "spending or costing much more than necessary", vn: "xa hoa, lộng lẫy", ex: "They held an extravagant party for 500 guests." },
+{ w: "blood-and-thunder melodrama", ipa: "/ˌblʌd ən ˈθʌndə ˈmeləʊdrɑːmə/", en: "an exciting play full of violence and strong emotion", vn: "kịch melodrama kịch tính, đầy cảm xúc mạnh", ex: "The old theatre was famous for its blood-and-thunder melodramas." },
+{ w: "ruthlessly", ipa: "/ˈruːθləsli/", en: "in a cruel way, without pity", vn: "tàn nhẫn, không thương xót", ex: "The critics ruthlessly attacked the play." },
+{ w: "masterpiece", ipa: "/ˈmɑːstəpiːs/", en: "a work of art of excellent quality", vn: "kiệt tác", ex: "The painting is considered a masterpiece." },
+{ w: "immortalise", ipa: "/ɪˈmɔːtəlaɪz/", en: "to make someone or something famous forever", vn: "làm cho bất tử, lưu danh muôn đời", ex: "The statue immortalises the poet." },
+{ w: "flame-red hair", ipa: "/ˌfleɪm ˈred heə/", en: "bright red hair", vn: "mái tóc đỏ rực", ex: "The actress was known for her flame-red hair." },
+{ w: "glint", ipa: "/ɡlɪnt/", en: "a small flash of light", vn: "tia sáng lóe lên, ánh lóe", ex: "I saw a glint of gold in the sand." },
+{ w: "cumulative effects", ipa: "/ˈkjuːmjələtɪv ɪˈfekts/", en: "effects that grow gradually over time", vn: "tác động tích lũy", ex: "The cumulative effects of stress can harm your health." },
+{ w: "fragile", ipa: "/ˈfrædʒaɪl/", en: "easily broken or damaged", vn: "mong manh, dễ bị tổn hại", ex: "Be careful with the fragile glasses." },
+{ w: "conduct a thorough investigation", ipa: "/kənˈdʌkt ə ˈθʌrə ɪnˌvestɪˈɡeɪʃn/", en: "to carry out a careful and complete investigation", vn: "tiến hành một cuộc điều tra kỹ lưỡng", ex: "The police conducted a thorough investigation of the theft." }
+]]
+];
+const vocabularyData = [];
+groups.forEach(g => g[1].forEach(v => vocabularyData.push(v)));
+
+let cardQueue = [], currentCard = null, currentCardIdx = 0, isFlipped = false;
+const totalCardsCount = vocabularyData.length;
+function shuffleArray(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+window.onload = function () {
+  renderVocabTable();
+  initFlashcards();
+  renderWriting();
+  document.getElementById('item-count').innerText = totalCardsCount + ' Items';
+  document.getElementById('flash-done-text').innerText = 'Awesome! You have reviewed all ' + totalCardsCount + ' vocabulary items.';
+};
+
+let gamesStarted = false;
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('.tab-btn').forEach(btn => { btn.classList.remove('bg-white', 'text-emerald-700', 'shadow-sm'); btn.classList.add('text-slate-500'); });
+  document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+  const activeBtn = document.getElementById(`btn-${tabId}`);
+  if (activeBtn) { activeBtn.classList.add('bg-white', 'text-emerald-700', 'shadow-sm'); activeBtn.classList.remove('text-slate-500'); }
+  if (tabId === 'game' && !gamesStarted) { gamesStarted = true; gameRound = 1; renderRound(); }
+}
+function unlockAndGo(tab) {
+  document.getElementById(`btn-${tab}`).classList.remove('disabled-tab');
+  switchTab(tab);
+}
+
+/* AUDIO */
+function speakText(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB'; u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+}
+function speakIdx(i, event) {
+  if (event) event.stopPropagation();
+  const item = vocabularyData[i];
+  speakText(item.say || item.w.replace(/\(.*?\)/g, '').trim());
+}
+
+/* VOCAB BANK */
+function renderVocabTable() {
+  let i = 0, html = '';
+  groups.forEach(g => {
+    html += `<tr class="grp"><td colspan="5">${g[0]}</td></tr>`;
+    g[1].forEach(item => {
+      html += `<tr class="hover:bg-emerald-50/50 transition">
+        <td class="p-3.5 font-black text-emerald-950"><span class="inline-flex items-center gap-2"><button class="audio-btn" onclick="speakIdx(${i})">🔊</button>${item.w}</span></td>
+        <td class="p-3.5 font-mono text-xs text-emerald-700">${item.ipa}</td>
+        <td class="p-3.5 text-slate-700">${item.en}</td>
+        <td class="p-3.5 text-slate-700">${item.vn}</td>
+        <td class="p-3.5 italic text-slate-500">${item.ex}</td></tr>`;
+      i++;
+    });
+  });
+  document.getElementById('reference-table-body').innerHTML = html;
+}
+
+/* FLASHCARDS */
+function initFlashcards() {
+  cardQueue = vocabularyData.map((v, i) => i);
+  shuffleArray(cardQueue);
+  updateProgressBar();
+  showNextCard();
+}
+function resetProgress() {
+  document.getElementById('flashcard-container').classList.remove('hidden');
+  document.getElementById('flashcard-success-box').classList.add('hidden');
+  initFlashcards();
+}
+function showNextCard() {
+  if (cardQueue.length === 0) {
+    document.getElementById('flashcard-container').classList.add('hidden');
+    document.getElementById('flashcard-success-box').classList.remove('hidden');
+    return;
+  }
+  currentCardIdx = cardQueue[0];
+  currentCard = vocabularyData[currentCardIdx];
+  isFlipped = false;
+  document.getElementById('flashcard-inner').classList.remove('card-flipped');
+  document.getElementById('f-prompt').innerText = currentCard.en;
+  document.getElementById('f-vn').innerText = currentCard.vn;
+  document.getElementById('b-answer').innerText = currentCard.w;
+  document.getElementById('b-ipa').innerText = currentCard.ipa;
+  document.getElementById('b-example').innerText = `"${currentCard.ex}"`;
+  document.getElementById('queue-text').innerText = `${cardQueue.length} card${cardQueue.length > 1 ? 's' : ''}`;
+  updateProgressBar();
+}
+function flipCard() {
+  isFlipped = !isFlipped;
+  document.getElementById('flashcard-inner').classList.toggle('card-flipped', isFlipped);
+}
+function handleAnkiAction(type) {
+  if (!currentCard) return;
+  if (type === 'again') { const c = cardQueue.shift(); cardQueue.push(c); } else { cardQueue.shift(); }
+  showNextCard();
+}
+function updateProgressBar() {
+  const completed = totalCardsCount - cardQueue.length;
+  document.getElementById('progress-bar').style.width = `${Math.round((completed / totalCardsCount) * 100)}%`;
+}
+
+/* WORD GAMES */
+let gameRound = 1, r1Score = 0, r2Score = 0, r3Score = 0, r4Score = 0;
+const roundNames = ['1 Word Detective', '2 Category Sort', '3 Collocation Pairs', '4 Story Cloze'];
+function renderPills() {
+  document.getElementById('round-pills').innerHTML = roundNames.map((n, i) => {
+    const active = (i + 1) === gameRound, done = (i + 1) < gameRound;
+    const cls = active ? 'bg-emerald-600 text-white' : (done ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500');
+    return `<span class="text-xs font-black px-3 py-1.5 rounded-full ${cls}">${done ? '✓ ' : ''}${n}</span>`;
+  }).join('');
+}
+function renderRound() {
+  renderPills();
+  document.getElementById('round-next-btn').classList.add('hidden');
+  if (gameRound === 1) initWordle(); else if (gameRound === 2) initSort(); else if (gameRound === 3) initPairs(); else initCloze();
+}
+function finishRound(msg) {
+  document.getElementById('round-area').innerHTML = `<div class="max-w-md mx-auto text-center space-y-2 py-6"><span class="text-4xl block">🎯</span><p class="text-base font-black text-emerald-950">${msg}</p></div>`;
+  const btn = document.getElementById('round-next-btn');
+  btn.innerText = gameRound === 4 ? 'Finish Games ➔' : 'Next Round ➔';
+  btn.classList.remove('hidden');
+}
+function nextRound() {
+  if (gameRound === 4) {
+    document.getElementById('round-next-btn').classList.add('hidden');
+    document.getElementById('games-summary').innerText = `Word Detective: ${r1Score}/${wdData.length}. Category Sort: ${r2Score}/${sortData.length}. Collocation Pairs: ${r3Score}/12. Story Cloze: ${r4Score}/${clozeAns.length}.`;
+    document.getElementById('games-success-box').classList.remove('hidden');
+    return;
+  }
+  gameRound++;
+  renderRound();
+}
+
+/* Round 1: Word Detective (Wordle style) */
+const wdData = [
+  { w: "gown", vn: "váy dài trang trọng", s: "She wore a black evening ___ to the ball." },
+  { w: "glint", vn: "tia sáng lóe lên", s: "I saw a ___ of gold in the sand." },
+  { w: "whiff", vn: "một thoáng mùi", s: "I caught a ___ of fresh bread from the kitchen." },
+  { w: "boast", vn: "tự hào có, sở hữu", s: "The city can ___ five museums and a huge park." },
+  { w: "assure", vn: "đảm bảo, cam đoan", s: "The manager tried to ___ us that the dress would arrive on time." },
+  { w: "outcry", vn: "sự phản đối công khai", s: "The new tax caused a public ___." },
+  { w: "lavish", vn: "xa hoa, thịnh soạn", s: "My mother prepares a ___ dinner for the holiday." },
+  { w: "bizarre", vn: "kỳ lạ, khác thường", s: "The designer's ___ hat made everyone stare." }
+];
+const wdMax = 6;
+let wdIdx = 0, wdGuesses = [], wdDone = false, wdWon = false, wdHint = false, wdMsg = '';
+function initWordle() { wdIdx = 0; r1Score = 0; loadWordle(); }
+function loadWordle() {
+  if (wdIdx >= wdData.length) { finishRound(`Round 1 score: ${r1Score} / ${wdData.length}`); return; }
+  wdGuesses = []; wdDone = false; wdWon = false; wdHint = false; wdMsg = '';
+  renderWordle();
+}
+function wdFeedback(guess, ans) {
+  const res = Array(ans.length).fill('x'), a = ans.split('');
+  for (let i = 0; i < ans.length; i++) if (guess[i] === ans[i]) { res[i] = 'g'; a[i] = null; }
+  for (let i = 0; i < ans.length; i++) if (res[i] !== 'g') { const k = a.indexOf(guess[i]); if (k > -1) { res[i] = 'y'; a[k] = null; } }
+  return res;
+}
+function renderWordle() {
+  const q = wdData[wdIdx], len = q.w.length;
+  let grid = '';
+  for (let r = 0; r < wdMax; r++) {
+    const g = wdGuesses[r];
+    const fb = g ? wdFeedback(g, q.w) : null;
+    grid += '<div class="flex justify-center gap-1.5">';
+    for (let c = 0; c < len; c++) grid += `<div class="tile ${fb ? fb[c] : ''}">${g ? g[c] : ''}</div>`;
+    grid += '</div>';
+  }
+  const left = wdMax - wdGuesses.length;
+  document.getElementById('round-area').innerHTML = `
+    <div class="max-w-lg mx-auto space-y-4 text-center">
+      <div class="flex justify-between text-xs font-black text-emerald-800"><span>Word ${wdIdx + 1} of ${wdData.length}</span><span>Score: ${r1Score}</span></div>
+      <p class="text-[11px] font-black text-emerald-700 uppercase tracking-wide">Guess the word (${len} letters)</p>
+      <h3 class="text-xl font-black text-emerald-950">${q.vn}</h3>
+      <p class="text-sm font-bold text-slate-700 bg-emerald-50/60 border border-emerald-100 rounded-2xl p-3">${q.s.replace('___', '<b>_____</b>')}</p>
+      <div class="space-y-1.5" id="wd-grid">${grid}</div>
+      <p class="text-xs font-black text-slate-500">Green = right place. Orange = in the word, wrong place. Grey = not in the word.</p>
+      ${wdDone ? '' : `
+      <div class="flex justify-center gap-2 items-center flex-wrap">
+        <input id="wd-in" maxlength="${len}" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter')wdGuess()" class="w-40 text-center uppercase tracking-widest px-3 py-2 rounded-xl border-2 border-emerald-300 outline-none focus:border-emerald-500 font-black text-emerald-950" placeholder="${'_ '.repeat(len).trim()}">
+        <button onclick="wdGuess()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl text-xs cursor-pointer">Guess</button>
+        <button onclick="wdHint=true;renderWordle()" class="px-4 py-2.5 bg-amber-100 hover:bg-amber-200 text-amber-800 font-black rounded-xl text-xs cursor-pointer">💡 First letter</button>
+      </div>
+      <p class="text-xs font-black text-slate-500">${left} guess${left > 1 ? 'es' : ''} left ${wdHint ? '| First letter: <b class="uppercase text-emerald-700">' + q.w[0] + '</b>' : ''}</p>
+      <p id="wd-msg" class="text-xs font-black text-rose-600 min-h-[16px]">${wdMsg}</p>`}
+      ${wdDone ? `<p class="text-sm font-black ${wdWon ? 'text-emerald-700' : 'text-rose-600'}">${wdWon ? '✅ Correct!' : '❌ The word was "' + q.w + '".'}</p>
+        <button onclick="wdIdx++;loadWordle()" class="px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-black rounded-xl text-xs cursor-pointer">${wdIdx === wdData.length - 1 ? 'See result ➔' : 'Next word ➔'}</button>` : ''}
+    </div>`;
+  if (!wdDone) { const el = document.getElementById('wd-in'); if (el) el.focus(); }
+}
+function wdGuess() {
+  if (wdDone) return;
+  const q = wdData[wdIdx];
+  const el = document.getElementById('wd-in');
+  const v = el.value.toLowerCase().trim();
+  if (v.length !== q.w.length || !/^[a-z]+$/.test(v)) {
+    wdMsg = `Type exactly ${q.w.length} letters.`;
+    renderWordle();
+    const g = document.getElementById('wd-grid'); if (g) g.classList.add('shake');
+    return;
+  }
+  wdMsg = '';
+  wdGuesses.push(v);
+  if (v === q.w) { wdDone = true; wdWon = true; r1Score++; }
+  else if (wdGuesses.length >= wdMax) { wdDone = true; }
+  renderWordle();
+}
+
+/* Round 2: Category Sort */
+const sortCats = ["Weddings and celebrations", "Fashion and luxury", "Feelings and reactions", "Art, theatre and fame"];
+const sortData = [
+  { w: "tie the knot", c: 0, vn: "kết hôn" }, { w: "exchange vows", c: 0, vn: "trao lời thề nguyện" }, { w: "walk down the aisle", c: 0, vn: "bước vào lễ đường" },
+  { w: "banquet", c: 0, vn: "yến tiệc" }, { w: "make a wish", c: 0, vn: "ước một điều ước" },
+  { w: "haute couture", c: 1, vn: "thời trang cao cấp" }, { w: "gown", c: 1, vn: "váy dài trang trọng" }, { w: "tapering sleeves", c: 1, vn: "tay áo thu nhỏ dần" },
+  { w: "exclusivity", c: 1, vn: "tính độc quyền" }, { w: "clientele", c: 1, vn: "nhóm khách hàng chính" },
+  { w: "burst into tears", c: 2, vn: "bật khóc" }, { w: "overwhelmed with happiness", c: 2, vn: "ngập tràn hạnh phúc" }, { w: "outraged", c: 2, vn: "phẫn nộ" },
+  { w: "a collective gasp", c: 2, vn: "tiếng thốt lên đồng loạt" }, { w: "pull yourself together", c: 2, vn: "lấy lại bình tĩnh" },
+  { w: "top the bill", c: 3, vn: "đóng vai chính, tiết mục chính" }, { w: "revival", c: 3, vn: "sự tái diễn (vở kịch)" }, { w: "masterpiece", c: 3, vn: "kiệt tác" },
+  { w: "immortalise", c: 3, vn: "lưu danh muôn đời" }, { w: "blood-and-thunder melodrama", c: 3, vn: "kịch melodrama kịch tính" }
+];
+let soIdx = 0, soAnswered = false, soDeck = [];
+function initSort() { soIdx = 0; r2Score = 0; soDeck = shuffleArray([...sortData]); loadSort(); }
+function loadSort() {
+  if (soIdx >= soDeck.length) { finishRound(`Round 2 score: ${r2Score} / ${soDeck.length}`); return; }
+  soAnswered = false;
+  const q = soDeck[soIdx];
+  const pct = Math.round((soIdx / soDeck.length) * 100);
+  document.getElementById('round-area').innerHTML = `
+    <div class="max-w-xl mx-auto space-y-4 text-center">
+      <div class="flex justify-between text-xs font-black text-emerald-800"><span>Card ${soIdx + 1} of ${soDeck.length}</span><span>Score: ${r2Score}</span></div>
+      <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden"><div class="bg-gradient-to-r from-emerald-400 to-amber-300 h-full rounded-full" style="width:${pct}%"></div></div>
+      <p class="text-[11px] font-black text-emerald-700 uppercase tracking-wide">Which topic does this belong to?</p>
+      <div class="bg-emerald-50/60 border-2 border-emerald-200 rounded-2xl p-5">
+        <h3 class="text-2xl font-black text-emerald-950">${q.w}</h3>
+        <p class="text-sm text-slate-500 font-medium mt-1">${q.vn}</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2">${sortCats.map((c, i) => `<button class="opt text-center" id="so-${i}" onclick="answerSort(${i})">${c}</button>`).join('')}</div>
+      <p id="so-fb" class="text-sm font-black min-h-[24px]"></p>
+      <div id="so-next" class="text-center"></div>
+    </div>`;
+}
+function answerSort(i) {
+  if (soAnswered) return;
+  soAnswered = true;
+  const q = soDeck[soIdx], good = i === q.c;
+  document.getElementById(`so-${i}`).classList.add(good ? 'right' : 'bad');
+  if (!good) document.getElementById(`so-${q.c}`).classList.add('right');
+  if (good) r2Score++;
+  document.getElementById('so-fb').innerHTML = `<span class="${good ? 'text-emerald-700' : 'text-rose-600'}">${good ? '✅ Correct!' : '❌ It belongs to "' + sortCats[q.c] + '".'}</span>`;
+  document.getElementById('so-next').innerHTML = `<button onclick="soIdx++;loadSort()" class="px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-black rounded-xl text-xs cursor-pointer">${soIdx === soDeck.length - 1 ? 'See result ➔' : 'Next ➔'}</button>`;
+}
+
+/* Round 3: Collocation Pairs */
+const pairScreens = [
+  [["conduct a thorough", "investigation"], ["a collective", "gasp"], ["top the", "bill"], ["roll", "out"], ["peculiar", "mystique"], ["cumulative", "effects"]],
+  [["hand-", "stitching"], ["on the whims", "of"], ["cultivate", "an image"], ["topsy-turvy", "world"], ["flame-red", "hair"], ["cherish", "the memory"]]
+];
+let pgScreen = 0, pgSel = null, pgMatched = 0, pgMistakes = 0, pgL = [], pgR = [];
+function initPairs() { pgScreen = 0; pgMistakes = 0; r3Score = 0; loadPairs(); }
+function loadPairs() {
+  if (pgScreen >= pairScreens.length) { r3Score = Math.max(0, 12 - pgMistakes); finishRound(`Round 3 score: ${r3Score} / 12 (${pgMistakes} mistake${pgMistakes === 1 ? '' : 's'})`); return; }
+  pgSel = null; pgMatched = 0;
+  const pr = pairScreens[pgScreen];
+  pgL = shuffleArray(pr.map((p, i) => ({ id: i, t: p[0] })));
+  pgR = shuffleArray(pr.map((p, i) => ({ id: i, t: p[1] })));
+  document.getElementById('round-area').innerHTML = `
+    <div class="max-w-xl mx-auto space-y-4">
+      <div class="flex justify-between text-xs font-black text-emerald-800"><span>Screen ${pgScreen + 1} of ${pairScreens.length}</span><span>Mistakes: <span id="pg-miss">${pgMistakes}</span></span></div>
+      <p class="text-[11px] font-black text-emerald-700 uppercase tracking-wide text-center">Tap a left part, then tap the part that completes it</p>
+      <div class="grid grid-cols-2 gap-x-4 gap-y-2">
+        <div class="space-y-2">${pgL.map((o, i) => `<button class="opt w-full text-left" id="pl-${i}" onclick="pgPick('L',${i})">${o.t}</button>`).join('')}</div>
+        <div class="space-y-2">${pgR.map((o, i) => `<button class="opt w-full text-left" id="pr-${i}" onclick="pgPick('R',${i})">${o.t}</button>`).join('')}</div>
+      </div>
+      <p id="pg-fb" class="text-sm font-black text-center min-h-[24px]"></p>
+    </div>`;
+}
+function pgPick(side, i) {
+  const el = document.getElementById(`p${side === 'L' ? 'l' : 'r'}-${i}`);
+  if (el.classList.contains('right')) return;
+  if (!pgSel) { pgSel = { side, i }; el.classList.add('sel'); return; }
+  if (pgSel.side === side) {
+    document.getElementById(`p${pgSel.side === 'L' ? 'l' : 'r'}-${pgSel.i}`).classList.remove('sel');
+    pgSel = { side, i }; el.classList.add('sel'); return;
+  }
+  const left = side === 'L' ? i : pgSel.i, right = side === 'R' ? i : pgSel.i;
+  const lEl = document.getElementById(`pl-${left}`), rEl = document.getElementById(`pr-${right}`);
+  lEl.classList.remove('sel'); rEl.classList.remove('sel');
+  pgSel = null;
+  if (pgL[left].id === pgR[right].id) {
+    lEl.classList.add('right'); rEl.classList.add('right');
+    pgMatched++;
+    document.getElementById('pg-fb').innerHTML = '<span class="text-emerald-700">✅ ' + pairScreens[pgScreen][pgL[left].id].join(' ') + '</span>';
+    if (pgMatched === pairScreens[pgScreen].length) {
+      setTimeout(() => { pgScreen++; loadPairs(); }, 700);
+    }
+  } else {
+    pgMistakes++;
+    document.getElementById('pg-miss').innerText = pgMistakes;
+    lEl.classList.add('bad', 'shake'); rEl.classList.add('bad', 'shake');
+    setTimeout(() => { lEl.classList.remove('bad', 'shake'); rEl.classList.remove('bad', 'shake'); }, 500);
+  }
+}
+
+/* Round 4: Story Cloze (tap to place) */
+const clozeParts = [
+  "Last spring, my cousin decided to ", 0, ". The wedding ", 1, " was held in a hotel that ", 2,
+  " a ballroom with a crystal chandelier. She wore a long white ", 3, " with ", 4, " lace patterns and ", 5,
+  ". When she walked in, there was ", 6, " from the guests. Her designer works in ", 7,
+  " and spent weeks on the ", 8, ". The dress cost more than her car, which some people thought was ", 9,
+  ". She says she will ", 10, " of that day forever."
+];
+const clozeAns = ["tie the knot", "banquet", "boasts", "gown", "intricate", "tapering sleeves", "a collective gasp", "haute couture", "hand-stitching", "extravagant", "cherish the memory"];
+const clozeExtra = ["fragile", "ruthlessly"];
+let czPlaced = [], czChips = [], czSel = null, czChecked = false;
+function initCloze() {
+  czPlaced = Array(clozeAns.length).fill(null);
+  czChips = shuffleArray([...clozeAns, ...clozeExtra]);
+  czSel = null; czChecked = false; r4Score = 0;
+  renderCloze();
+}
+function renderCloze() {
+  const text = clozeParts.map(p => {
+    if (typeof p === 'string') return p;
+    const v = czPlaced[p];
+    let cls = 'gapbtn' + (v !== null ? ' filled' : '');
+    if (czChecked && v !== null) cls += (v === clozeAns[p] ? ' ok' : ' no');
+    return `<span class="${cls}" id="cg-${p}" onclick="czGap(${p})">${v !== null ? v : '(' + (p + 1) + ')'}</span>`;
+  }).join('');
+  const chips = czChips.map((c, i) => `<span class="wchip ${czPlaced.includes(c) ? 'used' : ''} ${czSel === c ? 'sel' : ''}" onclick="czChip(${i})">${c}</span>`).join('');
+  document.getElementById('round-area').innerHTML = `
+    <div class="max-w-3xl mx-auto space-y-4">
+      <p class="text-xs text-slate-600 font-bold">Read the story about a wedding dress. Tap a word, then tap a gap. Tap a filled gap to take the word back. Two words are extra.</p>
+      <div class="text-sm md:text-base leading-[2.4] bg-emerald-50/60 border border-emerald-100 rounded-2xl p-4 font-bold text-slate-800">${text}</div>
+      <div class="bg-white border border-emerald-100 rounded-2xl p-3">${chips}</div>
+      <div class="flex items-center gap-3 flex-wrap">
+        <button onclick="czCheck()" class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl text-xs cursor-pointer">✅ Check</button>
+        <button onclick="czKey()" class="px-6 py-2.5 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-black rounded-xl text-xs cursor-pointer">Show answers</button>
+        <span id="cz-score" class="text-sm font-black text-emerald-800">${czChecked ? 'Score: ' + r4Score + ' / ' + clozeAns.length : ''}</span>
+      </div>
+    </div>`;
+}
+function czChip(i) {
+  const c = czChips[i];
+  if (czPlaced.includes(c)) return;
+  czSel = czSel === c ? null : c;
+  renderCloze();
+}
+function czGap(p) {
+  if (czPlaced[p] !== null) { czPlaced[p] = null; czChecked = false; renderCloze(); return; }
+  if (czSel !== null) { czPlaced[p] = czSel; czSel = null; czChecked = false; renderCloze(); }
+}
+function czCheck() {
+  czChecked = true;
+  r4Score = clozeAns.filter((a, i) => czPlaced[i] === a).length;
+  renderCloze();
+  const b = document.getElementById('round-next-btn'); b.classList.remove('hidden'); b.innerText = 'Finish Games ➔';
+}
+function czKey() {
+  czPlaced = [...clozeAns]; czChecked = true; r4Score = clozeAns.length; czSel = null;
+  renderCloze();
+  document.getElementById('cz-score').innerText = 'Answers shown.';
+  const b = document.getElementById('round-next-btn'); b.classList.remove('hidden'); b.innerText = 'Finish Games ➔';
+}
+
+/* SPEAK AND WRITE */
+const writingTasks = [
+  { title: "Task 1. Part 2 style: a special event", min: 50,
+    prompt: "Describe a special event that you attended. Say whose event it was, what happened, how you felt and why it was memorable.",
+    starters: ["The most special event I have attended was...", "What happened was that...", "I felt... because...", "It was memorable because..."],
+    chips: [
+      { label: "inseparable", re: /inseparable/i }, { label: "tie the knot", re: /tie(d|s)? the knot|tying the knot/i }, { label: "exchange vows", re: /exchang\w* vows/i },
+      { label: "walk down the aisle", re: /walk\w*[^.]{0,30}down the aisle/i }, { label: "burst into tears", re: /burst\w* into tears/i },
+      { label: "pull myself together", re: /pull(ed|ing)? (my|your|him|her|our)self together|pull(ed|ing)? ourselves together/i },
+      { label: "overwhelmed with happiness", re: /overwhelmed with happiness/i }, { label: "cherish the memory", re: /cherish\w* the memor/i },
+      { label: "lavish", re: /lavish/i }, { label: "customary", re: /customar/i } ] },
+  { title: "Task 2. Part 3: luxury and spending", min: 50,
+    prompt: "Why do some people spend huge amounts of money on luxury clothes or big celebrations? Give your opinion with reasons.",
+    starters: ["Many people want to...", "Luxury brands...", "In my view,...", "Even so,..."],
+    chips: [
+      { label: "extravagant", re: /extravagan/i }, { label: "lavish", re: /lavish/i }, { label: "exclusivity", re: /exclusiv/i }, { label: "glamour", re: /glamour/i },
+      { label: "clientele", re: /clientele/i }, { label: "lucrative", re: /lucrative/i }, { label: "prosperity", re: /prosperity/i }, { label: "boast", re: /boast/i },
+      { label: "on the whims of", re: /whims of/i }, { label: "resist", re: /resist/i }, { label: "ridiculous", re: /ridiculous/i } ] },
+  { title: "Task 3. Part 3: customs and the arts", min: 50,
+    prompt: "Do you think traditional customs and art are still important today? Why?",
+    starters: ["I think... are still important because...", "In Vietnam, it is...", "Although...,", "Artists also..."],
+    chips: [
+      { label: "customary", re: /customar/i }, { label: "significant", re: /significan/i }, { label: "appreciate", re: /apprecia/i }, { label: "commemorate", re: /commemorat/i },
+      { label: "cherish the memory", re: /cherish\w* the memor/i }, { label: "revival", re: /reviv/i }, { label: "masterpiece", re: /masterpiece/i },
+      { label: "cultivate", re: /cultivat/i }, { label: "prevailing", re: /prevailing/i }, { label: "immortalise", re: /immortali[sz]/i } ] }
+];
+function wordCount(t) { const m = t.trim().match(/\S+/g); return m ? m.length : 0; }
+function renderWriting() {
+  document.getElementById('writing-container').innerHTML = writingTasks.map((t, i) => `
+    <div class="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm space-y-3">
+      <h4 class="text-sm font-black text-emerald-900">${t.title}</h4>
+      <p class="text-xs text-slate-600 font-bold">${t.prompt}</p>
+      <p class="text-xs text-slate-500 italic">Sentence starters: ${t.starters.join(' | ')}</p>
+      <div class="flex flex-wrap">${t.chips.map((c, k) => `<span id="wchip-${i}-${k}" class="chip">${c.label}</span>`).join('')}</div>
+      <textarea id="w-input-${i}" oninput="onWritingInput(${i})" rows="5" placeholder="Write here..." class="w-full p-3 bg-emerald-50/40 border border-emerald-200 rounded-xl text-sm outline-none focus:border-emerald-400 font-medium"></textarea>
+      <p id="wcount-${i}" class="text-xs font-black text-slate-500">0 words (minimum ${t.min})</p>
+    </div>`).join('');
+}
+function allWritten() { return writingTasks.every((t, n) => wordCount(document.getElementById(`w-input-${n}`).value) >= t.min); }
+function onWritingInput(i) {
+  const text = document.getElementById(`w-input-${i}`).value;
+  writingTasks[i].chips.forEach((c, k) => document.getElementById(`wchip-${i}-${k}`).classList.toggle('on', c.re.test(text)));
+  const n = wordCount(text), min = writingTasks[i].min;
+  const el = document.getElementById(`wcount-${i}`);
+  el.innerText = `${n} words (minimum ${min})`;
+  el.className = n >= min ? 'text-xs font-black text-emerald-600' : 'text-xs font-black text-slate-500';
+  const btn = document.getElementById('writing-model-btn');
+  const ok = allWritten();
+  btn.disabled = !ok;
+  btn.className = ok ? 'text-xs text-emerald-600 hover:underline font-black cursor-pointer' : 'text-xs text-slate-400 font-black cursor-not-allowed';
+  btn.innerText = ok ? '👁️ Show suggested answers' : '👁️ Finish all 3 tasks first to unlock suggested answers';
+}
+const writingModels = [
+  "The most special event I have attended was my cousin's wedding. She and her boyfriend decided to tie the knot after five years together. We have been inseparable since we were children, so it meant a great deal to me. She walked down the aisle with her father, and the couple exchanged vows in front of both families. I burst into tears, but I managed to pull myself together before my turn to sing. It was a lavish celebration, and I was overwhelmed with happiness. I will always cherish the memory of that day.",
+  "Many people want to show their success, so they choose extravagant clothes and lavish parties. Luxury brands protect their exclusivity, which attracts a wealthy clientele. The glamour of famous events also tempts ordinary customers. Some people like to boast about their purchases, while others see expensive clothes as a symbol of prosperity. A few simply cannot resist a beautiful design. Spending a month's salary on one dress seems ridiculous to me. Even so, luxury fashion remains a lucrative business that depends on the whims of the wealthy.",
+  "Traditional customs are still significant today because they connect families across generations. In Vietnam, it is customary to gather for Tet and to commemorate ancestors. These events help young people appreciate their heritage. Some customs have even seen a revival in recent years. Although the prevailing lifestyle is modern, many families cherish the memory of old rituals. Artists also try to immortalise traditions in paintings and songs, and a few of these works become masterpieces."
+];
+function toggleWritingModel() {
+  if (!allWritten()) return;
+  const box = document.getElementById('writing-model-box');
+  if (box.classList.contains('hidden')) {
+    box.innerHTML = writingModels.map((p, i) => `<p><b>${writingTasks[i].title}</b><br>${p}</p>`).join('');
+  }
+  box.classList.toggle('hidden');
+}
+</script>
+</body>
+</html>
