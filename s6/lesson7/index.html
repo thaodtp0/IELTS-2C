@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS 2C_S6_Lesson 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.2.2"></script>
+<style>
+*, body, html, button, span, h1, h2, h3, p, div, input, select, textarea { font-family: 'Quicksand', sans-serif; font-weight: 600; }
+h1, h2, h3, .font-heading { font-family: 'Fredoka', sans-serif; }
+.perspective { perspective: 1000px; }
+.backface-hidden { backface-visibility: hidden; }
+.card-inner { transition: transform 0.5s; transform-style: preserve-3d; }
+.card-flipped { transform: rotateY(180deg); }
+.disabled-tab { opacity: 0.4; cursor: not-allowed !important; pointer-events: none; }
+.audio-btn { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:999px; background:#CCFBF1; color:#0F766E; font-size:11px; cursor:pointer; border:1px solid #99F6E4; flex-shrink:0; }
+.audio-btn:hover { background:#99F6E4; }
+.grp td { background:#CCFBF1; color:#134E4A; font-weight:800; padding:8px 14px; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-5px)} 40%,80%{transform:translateX(5px)} }
+.shake { animation: shake 0.4s ease-in-out; }
+/* collocation match */
+.cm { width:100%; text-align:center; padding:10px 8px; border-radius:14px; border:2px solid #99F6E4; background:#fff; font-size:1rem; font-weight:800; color:#134E4A; cursor:pointer; }
+.cm:hover { background:#F0FDFA; }
+.cm.sel { border-color:#F59E0B; background:#FEF3C7; }
+.cm.ok { border-color:#10B981; background:#D1FAE5; color:#065F46; pointer-events:none; }
+.cm.no { border-color:#F43F5E; background:#FFE4E6; color:#9F1239; }
+/* word search */
+.ws { display:grid; grid-template-columns:repeat(12,1fr); gap:3px; max-width:440px; margin:0 auto; user-select:none; }
+.wc { aspect-ratio:1; display:flex; align-items:center; justify-content:center; border-radius:8px; background:#F0FDFA; border:1px solid #99F6E4; font-weight:800; font-size:.95rem; text-transform:uppercase; color:#134E4A; cursor:pointer; padding:0; }
+.wc:hover { background:#CCFBF1; }
+.wc.st { background:#FEF3C7; border-color:#F59E0B; }
+.wc.fd { background:#D1FAE5; border-color:#10B981; color:#065F46; }
+.clue { font-size:.85rem; padding:6px 10px; border-radius:10px; background:#F0FDFA; border:1px solid #99F6E4; color:#134E4A; }
+.clue.done { background:#D1FAE5; border-color:#6EE7B7; color:#065F46; text-decoration:line-through; opacity:.8; }
+/* sort it */
+.cat { padding:14px 10px; border-radius:16px; border:2px solid #99F6E4; background:#fff; font-size:.95rem; font-weight:800; color:#134E4A; cursor:pointer; }
+.cat:hover { background:#F0FDFA; }
+.cat.right { border-color:#10B981; background:#D1FAE5; color:#065F46; }
+.cat.bad { border-color:#F43F5E; background:#FFE4E6; color:#9F1239; }
+.chip { display:inline-block; font-size:0.78rem; font-weight:700; padding:4px 11px; border-radius:999px; background:#F1F5F9; color:#64748B; border:1px solid #E2E8F0; margin:2px; }
+.chip.on { background:#D1FAE5; color:#047857; border-color:#6EE7B7; }
+</style>
+</head>
+<body class="bg-[#F0FDFA] text-slate-700 min-h-screen flex flex-col selection:bg-teal-200 pb-12">
+
+<header class="bg-gradient-to-r from-[#CCFBF1] via-[#E0F2FE] to-[#FEF3C7] border-b-4 border-dashed border-teal-300 shadow-sm p-6 text-center rounded-b-3xl">
+<h1 class="text-3xl md:text-4xl font-black tracking-wide drop-shadow-sm text-teal-950">⚽ IELTS 2C_S6_Lesson 7</h1>
+</header>
+
+<div class="max-w-5xl w-full mx-auto px-4 mt-6">
+<div class="flex bg-teal-100/70 p-1.5 rounded-2xl border border-teal-200 shadow-inner overflow-x-auto">
+<button onclick="switchTab('reference')" id="btn-reference" class="tab-btn flex-1 py-3 px-2 text-xs md:text-sm font-black rounded-xl text-center bg-white text-teal-700 shadow-sm transition cursor-pointer whitespace-nowrap">📚 Vocab Bank</button>
+<button onclick="switchTab('flashcard')" id="btn-flashcard" class="tab-btn flex-1 py-3 px-2 text-xs md:text-sm font-black rounded-xl text-center text-slate-500 transition cursor-pointer whitespace-nowrap">🎴 Flashcards</button>
+<button onclick="switchTab('game')" id="btn-game" class="tab-btn disabled-tab flex-1 py-3 px-2 text-xs md:text-sm font-black rounded-xl text-center text-slate-500 transition whitespace-nowrap">🎯 Word Games</button>
+<button onclick="switchTab('writing')" id="btn-writing" class="tab-btn disabled-tab flex-1 py-3 px-2 text-xs md:text-sm font-black rounded-xl text-center text-slate-500 transition whitespace-nowrap">✍️ Speak &amp; Write</button>
+<button onclick="switchTab('summary')" id="btn-summary" class="tab-btn disabled-tab flex-1 py-3 px-2 text-xs md:text-sm font-black rounded-xl text-center text-slate-500 transition whitespace-nowrap">🎉 Completion</button>
+</div>
+</div>
+
+<main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+<section id="tab-reference" class="tab-content block space-y-6">
+<div class="bg-white p-6 rounded-3xl border border-teal-100 shadow-sm space-y-4">
+<div class="flex justify-between items-center flex-wrap gap-2">
+<h2 class="text-2xl font-black text-teal-950 font-heading">📖 Vocabulary Table</h2>
+<span id="item-count" class="text-xs bg-teal-100 text-teal-800 px-3 py-1 rounded-full font-bold"></span>
+</div>
+<div class="overflow-x-auto rounded-2xl border border-teal-100 max-h-[600px]">
+<table class="w-full text-left border-collapse bg-white">
+<thead class="sticky top-0 bg-teal-50/95 border-b border-teal-200 text-teal-900 text-xs uppercase tracking-wider font-black z-10">
+<tr><th class="p-3.5">Vocabulary</th><th class="p-3.5">Pronunciation</th><th class="p-3.5">Meaning</th><th class="p-3.5">Vietnamese meaning</th><th class="p-3.5">Example Sentence</th></tr>
+</thead>
+<tbody id="reference-table-body" class="divide-y divide-teal-50 text-xs md:text-sm"></tbody>
+</table>
+</div>
+<div class="text-center pt-2">
+<button onclick="switchTab('flashcard')" class="px-8 py-3.5 bg-teal-600 hover:bg-teal-700 text-white font-black rounded-xl text-sm shadow-sm transition cursor-pointer">Start Flashcards ➔</button>
+</div>
+</div>
+</section>
+
+<section id="tab-flashcard" class="tab-content hidden space-y-6">
+<div class="bg-white p-4 rounded-2xl border-2 border-dashed border-teal-300 shadow-sm flex justify-between items-center flex-wrap gap-2">
+<div class="text-sm font-black text-slate-600">Remaining Queue: <span id="queue-text" class="text-teal-600 font-extrabold">0 cards</span></div>
+<div class="w-full sm:w-1/3 bg-slate-100 h-4 rounded-full overflow-hidden p-0.5 border border-slate-200">
+<div id="progress-bar" class="bg-gradient-to-r from-teal-400 to-amber-300 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+</div>
+<button onclick="resetProgress()" class="text-xs text-teal-600 hover:underline font-black cursor-pointer">🔄 Reset Session</button>
+</div>
+<div id="flashcard-container" class="space-y-6">
+<div id="card-arena" class="perspective w-full max-w-md mx-auto h-[420px] cursor-pointer">
+<div id="flashcard-inner" onclick="flipCard()" class="card-inner w-full h-full relative border-4 border-teal-300 rounded-3xl shadow-md bg-white">
+<div class="backface-hidden absolute inset-0 p-6 flex flex-col justify-between items-center text-center bg-teal-50/50 rounded-[20px]">
+<span class="text-xs font-black text-teal-700 uppercase tracking-widest bg-teal-100/80 px-4 py-1.5 rounded-full">Meaning</span>
+<div class="space-y-3 my-auto w-full">
+<h3 id="f-prompt" class="text-lg md:text-xl font-black text-teal-950 px-2 leading-snug"></h3>
+<p id="f-vn" class="text-sm text-slate-500 font-medium px-3"></p>
+</div>
+<p class="text-xs text-teal-600 font-black">👉 Tap card to reveal vocabulary 👈</p>
+</div>
+<div class="backface-hidden w-full h-full absolute inset-0 p-6 flex flex-col justify-between bg-slate-800 text-white rounded-[22px]" style="transform: rotateY(180deg);">
+<span class="text-xs font-black text-teal-300 uppercase tracking-widest bg-slate-700/80 px-4 py-1.5 rounded-full w-max mx-auto">Target Vocabulary</span>
+<div class="my-auto space-y-3 text-center">
+<h2 id="b-answer" class="text-2xl md:text-3xl font-black text-amber-300"></h2>
+<div class="space-y-2 border-t border-slate-700 pt-3">
+<div class="flex justify-center items-center space-x-2">
+<span id="b-ipa" class="text-teal-300 font-bold text-sm font-mono"></span>
+<button onclick="speakIdx(currentCardIdx, event)" class="w-7 h-7 bg-teal-900 hover:bg-teal-800 text-teal-100 rounded-full transition flex items-center justify-center text-xs cursor-pointer shadow-sm">🔊</button>
+</div>
+<p id="b-example" class="text-slate-300 text-xs px-2 font-medium leading-relaxed"></p>
+</div>
+</div>
+<p class="text-xs text-center text-slate-400 font-bold">Rate your recall difficulty 👇</p>
+</div>
+</div>
+</div>
+<div class="w-full max-w-md mx-auto bg-white p-4 rounded-2xl border border-teal-100 shadow-sm grid grid-cols-4 gap-2">
+<button onclick="handleAnkiAction('again')" class="p-2 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl text-center transition cursor-pointer"><span class="block text-xs font-black text-rose-600">Again</span><span class="text-[10px] text-rose-400 font-bold block mt-0.5">&lt; 1m</span></button>
+<button onclick="handleAnkiAction('hard')" class="p-2 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-xl text-center transition cursor-pointer"><span class="block text-xs font-black text-amber-600">Hard</span><span class="text-[10px] text-amber-400 font-bold block mt-0.5">10m</span></button>
+<button onclick="handleAnkiAction('good')" class="p-2 bg-teal-50 hover:bg-teal-100 border border-teal-200 rounded-xl text-center transition cursor-pointer"><span class="block text-xs font-black text-teal-600">Good</span><span class="text-[10px] text-teal-500 font-bold block mt-0.5">1d</span></button>
+<button onclick="handleAnkiAction('easy')" class="p-2 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl text-center transition shadow-sm cursor-pointer"><span class="block text-xs font-black text-emerald-600">Easy</span><span class="text-[10px] text-emerald-500 font-bold block mt-0.5">4d</span></button>
+</div>
+</div>
+<div id="flashcard-success-box" class="max-w-md mx-auto bg-emerald-50 border-4 border-emerald-300 p-6 rounded-3xl text-center space-y-4 hidden shadow-sm">
+<span class="text-5xl block animate-bounce">🌟🎊🎉</span>
+<h4 class="text-2xl font-heading font-black text-emerald-900">Flashcards Mastered!</h4>
+<p id="flash-done-text" class="text-sm text-slate-700 font-medium leading-relaxed"></p>
+<button onclick="unlockAndGo('game')" class="w-full py-3.5 bg-teal-600 hover:bg-teal-700 text-white font-black rounded-xl shadow-md transition cursor-pointer text-sm tracking-wide">Start Word Games ➔</button>
+</div>
+</section>
+
+<section id="tab-game" class="tab-content hidden space-y-6">
+<div class="bg-white p-6 rounded-3xl border border-teal-100 shadow-sm space-y-5">
+<div class="flex justify-between items-center border-b border-teal-50 pb-3 flex-wrap gap-2">
+<div>
+<h3 class="text-xl font-heading font-black text-teal-950">🎯 Word Games</h3>
+<p class="text-xs text-slate-500 mt-0.5">3 rounds, 3 different games. Finish a round to unlock the next one.</p>
+</div>
+<div id="round-pills" class="flex items-center gap-2 flex-wrap"></div>
+</div>
+<div id="round-area"></div>
+<div class="text-center">
+<button id="round-next-btn" onclick="nextRound()" class="hidden px-8 py-3 bg-amber-500 hover:bg-amber-600 text-white font-black rounded-xl text-sm shadow-sm transition cursor-pointer">Next Round ➔</button>
+</div>
+</div>
+<div id="games-success-box" class="max-w-md mx-auto bg-emerald-50 border-4 border-emerald-300 p-6 rounded-3xl text-center space-y-4 hidden shadow-sm">
+<span class="text-5xl block animate-bounce">🎯🏆✨</span>
+<h4 class="text-2xl font-heading font-black text-emerald-900">All 3 Rounds Completed!</h4>
+<p id="games-summary" class="text-sm text-slate-700 font-medium leading-relaxed"></p>
+<button onclick="unlockAndGo('writing')" class="w-full py-3.5 bg-teal-600 hover:bg-teal-700 text-white font-black rounded-xl shadow-md transition cursor-pointer text-sm tracking-wide">Start Speak &amp; Write ➔</button>
+</div>
+</section>
+
+<section id="tab-writing" class="tab-content hidden space-y-6">
+<div class="bg-white p-6 rounded-3xl border border-teal-100 shadow-sm space-y-3">
+<h3 class="text-xl font-black text-teal-950 font-heading">✍️ Speak &amp; Write</h3>
+<p class="text-xs text-slate-600 font-bold leading-relaxed">Plan your answers in writing, then say them aloud to a partner. Use the vocabulary chips. They turn green when you use them. Reach the minimum words in every box to unlock the suggested answers.</p>
+</div>
+<div id="writing-container" class="space-y-4"></div>
+<div class="bg-white p-6 rounded-3xl border border-teal-100 shadow-sm space-y-4">
+<button id="writing-model-btn" onclick="toggleWritingModel()" disabled class="text-xs text-slate-400 font-black cursor-not-allowed">👁️ Finish all boxes first to unlock suggested answers</button>
+<div id="writing-model-box" class="hidden space-y-4 text-xs md:text-sm text-slate-700 font-medium bg-emerald-50 border border-emerald-200 p-4 rounded-2xl leading-relaxed"></div>
+<div class="text-center pt-2">
+<button onclick="unlockAndGo('summary')" class="px-8 py-3.5 bg-teal-600 hover:bg-teal-700 text-white font-black rounded-xl text-sm shadow-md transition cursor-pointer">Finish &amp; Go to Summary ➔</button>
+</div>
+</div>
+</section>
+
+<section id="tab-summary" class="tab-content hidden space-y-6">
+<div class="max-w-2xl mx-auto bg-white border-4 border-teal-200 p-8 rounded-3xl space-y-6 shadow-xl text-center">
+<div class="space-y-2">
+<span class="text-6xl block animate-bounce">🎓🏆⚽</span>
+<h3 class="text-3xl font-heading font-black text-teal-950">Congratulations!</h3>
+<p class="text-sm text-slate-600 font-bold">You have completed <span class="text-teal-600 font-black">IELTS 2C_S6_Lesson 7</span>.</p>
+</div>
+<div class="bg-teal-50/60 p-5 rounded-2xl border border-teal-200 space-y-3 text-left">
+<h4 class="text-base font-black text-teal-900 border-b border-teal-200 pb-2">💡 Key Takeaways</h4>
+<ul class="space-y-2.5 text-xs md:text-sm text-slate-700 font-bold">
+<li class="flex items-start gap-2"><span class="text-teal-600 font-black">1.</span><span><b>Speaking: Time and Housework:</b> time-conscious, tardy, fashionably late, run ahead of / behind schedule, last minute, put off, booked solid, have a lot on your plate, unwind, sleep in, tedious, bore me to death, elbow grease, spick and span, furious.</span></li>
+<li class="flex items-start gap-2"><span class="text-teal-600 font-black">2.</span><span><b>Reading (44 items):</b> technology and home robots (sensor, predecessor, glide, docking station, nimble, surveillance...), forests, land and settlement (pristine forest, swath, colonisation, resettlement, subsistence...), and behaviour and abilities (exacerbate, abide by, comply, feign, exaggerate, primate, polymath, repertoire...).</span></li>
+</ul>
+</div>
+<div class="text-center pt-2">
+<button onclick="location.reload()" class="px-8 py-3.5 bg-teal-600 hover:bg-teal-700 text-white font-black rounded-xl shadow-md transition cursor-pointer text-sm">🔄 Restart Lesson</button>
+</div>
+</div>
+</section>
+</main>
+
+<script>
+const groups = [["🏠 Speaking: Time &amp; Housework", [{"w": "time-conscious", "ipa": "/ˈtaɪm ˌkɒnʃəs/", "en": "always aware of the time and careful not to be late", "vn": "ý thức về thời gian, luôn đúng giờ", "ex": "I'm very time-conscious, so I always leave home twenty minutes early."}, {"w": "tardy", "ipa": "/ˈtɑːdi/", "en": "late, especially for school or work (formal, mostly American English)", "vn": "chậm trễ, đến muộn", "ex": "Students who are tardy more than three times have to stay after class."}, {"w": "fashionably late", "ipa": "/ˌfæʃnəbli ˈleɪt/", "en": "arriving a little after the start time on purpose, so that you do not look too eager", "vn": "đến muộn một chút (có chủ ý)", "ex": "At parties, it is normal to arrive fashionably late, about fifteen minutes after the start."}, {"w": "run ahead of / behind schedule", "ipa": "/ˌrʌn əˈhed əv ˈʃedjuːl/", "en": "to be earlier / later than planned", "vn": "làm nhanh hơn / chậm hơn kế hoạch", "ex": "The bus was stuck in traffic, so I ran behind schedule all morning.", "say": "run ahead of schedule, run behind schedule"}, {"w": "last minute", "ipa": "/ˌlɑːst ˈmɪnɪt/", "en": "the final moment before a deadline or an event", "vn": "phút chót", "ex": "I always do my homework at the last minute and then I feel stressed."}, {"w": "put off", "ipa": "/ˌpʊt ˈɒf/", "en": "to delay something until a later time", "vn": "trì hoãn, hoãn lại", "ex": "I often put off cleaning my room until the weekend."}, {"w": "booked solid", "ipa": "/ˌbʊkt ˈsɒlɪd/", "en": "completely full of appointments, with no free time", "vn": "kín lịch", "ex": "My weekend is booked solid with extra classes and tutoring."}, {"w": "have a lot on your plate", "ipa": "/hæv ə ˌlɒt ɒn jɔː ˈpleɪt/", "en": "to have many things to deal with", "vn": "có quá nhiều việc phải lo", "ex": "I have a lot on my plate this week, so I can't see my friends."}, {"w": "unwind", "ipa": "/ʌnˈwaɪnd/", "en": "to relax after work or stress", "vn": "thư giãn, xả hơi", "ex": "I usually unwind by listening to music after a long day."}, {"w": "sleep in", "ipa": "/ˌsliːp ˈɪn/", "en": "to stay in bed later than usual", "vn": "ngủ nướng", "ex": "On Sundays, I love to sleep in until ten."}, {"w": "tedious", "ipa": "/ˈtiːdiəs/", "en": "boring and lasting a long time", "vn": "tẻ nhạt, nhàm chán", "ex": "Washing dishes by hand is a tedious job."}, {"w": "bore me to death", "ipa": "/ˌbɔː miː tə ˈdeθ/", "en": "to make me extremely bored (informal)", "vn": "chán chết", "ex": "Watching someone clean the house would bore me to death."}, {"w": "elbow grease", "ipa": "/ˈelbəʊ ɡriːs/", "en": "hard physical effort", "vn": "sức lực, công sức lao động tay chân", "ex": "Getting that old pan clean will take a lot of elbow grease."}, {"w": "spick and span", "ipa": "/ˌspɪk ən ˈspæn/", "en": "very clean and tidy", "vn": "sạch sẽ, ngăn nắp", "ex": "My mother keeps the kitchen spick and span."}, {"w": "furious", "ipa": "/ˈfjʊəriəs/", "en": "extremely angry", "vn": "cực kỳ tức giận", "ex": "I was furious when my friend kept me waiting for an hour."}]], ["📖 Reading", [{"w": "sensor", "ipa": "/ˈsensə(r)/", "en": "a device that detects heat, light, movement or other changes", "vn": "cảm biến", "ex": "A motion sensor turns on the light when someone enters the room."}, {"w": "predecessor", "ipa": "/ˈpriːdəsesə(r)/", "en": "a person or thing that came before another in a job or a process", "vn": "người / phiên bản tiền nhiệm", "ex": "The new robot vacuum is faster and quieter than its predecessor."}, {"w": "glide", "ipa": "/ɡlaɪd/", "en": "to move smoothly and quietly, without effort", "vn": "lướt nhẹ nhàng, êm ái", "ex": "The robot glides across the floor without making any noise."}, {"w": "docking station", "ipa": "/ˈdɒkɪŋ ˌsteɪʃn/", "en": "a base where a device is placed to charge or to connect to something", "vn": "đế sạc, trạm kết nối", "ex": "When the battery is low, the vacuum returns to its docking station."}, {"w": "compelling", "ipa": "/kəmˈpelɪŋ/", "en": "so interesting or convincing that you want to pay attention or agree", "vn": "hấp dẫn, thuyết phục", "ex": "The report gives a compelling reason to use robots in the home."}, {"w": "untangle", "ipa": "/ʌnˈtæŋɡl/", "en": "to separate things that are twisted together", "vn": "gỡ rối", "ex": "The robot cannot untangle long cables, so it sometimes gets stuck."}, {"w": "trundle back", "ipa": "/ˌtrʌndl ˈbæk/", "en": "to move slowly and heavily back to a place", "vn": "lăn / đi chậm chạp quay về", "ex": "After mowing the lawn, the machine trundles back to its base."}, {"w": "rinse", "ipa": "/rɪns/", "en": "to wash something with clean water to remove soap or dirt", "vn": "rửa qua, tráng", "ex": "Rinse the dishes with cold water before you put them away."}, {"w": "novelty", "ipa": "/ˈnɒvlti/", "en": "the quality of being new and unusual; something new and unusual", "vn": "sự mới lạ, điều mới lạ", "ex": "At first, the robot was a novelty, but now it is part of our daily routine."}, {"w": "lawn mowing", "ipa": "/ˈlɔːn ˌməʊɪŋ/", "en": "the activity of cutting the grass in a garden", "vn": "việc cắt cỏ", "ex": "Lawn mowing used to take me two hours every Sunday."}, {"w": "steer", "ipa": "/stɪə(r)/", "en": "to control the direction in which a vehicle or object moves", "vn": "điều khiển hướng đi, lái", "ex": "You can steer the machine with a small remote control."}, {"w": "molehill", "ipa": "/ˈməʊlhɪl/", "en": "a small pile of earth made by a mole (a small animal that digs)", "vn": "đống đất do chuột chũi đùn lên", "ex": "A small molehill in the garden can damage the blades of a lawn mower."}, {"w": "surveillance", "ipa": "/səˈveɪləns/", "en": "careful watching of a person or place, especially to prevent crime", "vn": "sự giám sát", "ex": "Many home robots have cameras, which raises concerns about surveillance."}, {"w": "nimble", "ipa": "/ˈnɪmbl/", "en": "quick and light in movement", "vn": "nhanh nhẹn, linh hoạt", "ex": "The small robot is so nimble that it can turn around chair legs."}, {"w": "inflatable", "ipa": "/ɪnˈfleɪtəbl/", "en": "filled with air so that it becomes firm", "vn": "có thể bơm hơi", "ex": "Some robots use an inflatable body, so they are soft and safe to touch.", "say": "inflatable"}, {"w": "crease", "ipa": "/kriːs/", "en": "a line on cloth or paper made by folding or pressing it", "vn": "nếp gấp, nếp nhăn", "ex": "It is hard to design a robot that can iron out every crease in a shirt."}, {"w": "desperate", "ipa": "/ˈdespərət/", "en": "feeling that a situation is so bad that you will try anything", "vn": "tuyệt vọng, liều lĩnh", "ex": "Desperate for help with housework, he bought three different robots."}, {"w": "pristine forest", "ipa": "/ˌprɪstiːn ˈfɒrɪst/", "en": "a forest that has not been changed or damaged by people", "vn": "rừng nguyên sinh", "ex": "Very little pristine forest remains in this region."}, {"w": "swath", "ipa": "/swɒθ/", "en": "a long, wide strip or area of land or of something cut", "vn": "dải rộng, vạt (đất, cỏ)", "ex": "The farmers cleared a wide swath of forest to grow crops."}, {"w": "motive", "ipa": "/ˈməʊtɪv/", "en": "a reason for doing something", "vn": "động cơ, lý do", "ex": "The researchers wanted to find out the motive behind the migration."}, {"w": "statistical analysis", "ipa": "/stəˌtɪstɪkl əˈnæləsɪs/", "en": "the use of numbers and mathematics to study information", "vn": "phân tích thống kê", "ex": "The statistical analysis showed that sleep affects exam results."}, {"w": "colonisation", "ipa": "/ˌkɒlənaɪˈzeɪʃn/", "en": "the process of taking control of a place and settling there", "vn": "sự thực dân hóa, sự chiếm cứ và định cư", "ex": "The colonisation of the islands changed the way local people lived."}, {"w": "resettlement", "ipa": "/ˌriːˈsetlmənt/", "en": "the process of moving people to live in a new place", "vn": "sự tái định cư", "ex": "The government planned the resettlement of families living near the river."}, {"w": "subsistence", "ipa": "/səbˈsɪstəns/", "en": "the state of having just enough food or money to stay alive", "vn": "sự sinh tồn, mức sống tối thiểu", "ex": "Most villagers rely on subsistence farming."}, {"w": "chop down", "ipa": "/ˌtʃɒp ˈdaʊn/", "en": "to cut a tree at the bottom so that it falls", "vn": "đốn, chặt (cây)", "ex": "They chopped down the old tree to make space for a road."}, {"w": "exacerbate", "ipa": "/ɪɡˈzæsəbeɪt/", "en": "to make a bad situation worse", "vn": "làm trầm trọng thêm", "ex": "Cutting down forests can exacerbate climate change."}, {"w": "abide by", "ipa": "/əˈbaɪd baɪ/", "en": "to obey a rule or accept an agreement", "vn": "tuân thủ, tôn trọng (quy tắc)", "ex": "All visitors must abide by the rules of the national park.", "say": "abide by"}, {"w": "steadfastly", "ipa": "/ˈstedfɑːstli/", "en": "in a firm and determined way, without changing your mind", "vn": "một cách kiên định", "ex": "She steadfastly refused to give up her research."}, {"w": "cling to", "ipa": "/ˈklɪŋ tuː/", "en": "to hold on tightly; to refuse to give up an idea or belief", "vn": "bám chặt, giữ chặt", "ex": "Some people cling to old habits even when they are no longer useful."}, {"w": "revolutionary", "ipa": "/ˌrevəˈluːʃənəri/", "en": "completely new and very different, causing great change", "vn": "mang tính cách mạng", "ex": "The invention of the washing machine was revolutionary for many families."}, {"w": "discrete", "ipa": "/dɪˈskriːt/", "en": "separate and clearly different from other things", "vn": "riêng biệt, rời rạc", "ex": "The data was divided into three discrete groups.", "say": "discrete"}, {"w": "comply", "ipa": "/kəmˈplaɪ/", "en": "to obey a rule, law or request", "vn": "tuân theo, chấp hành", "ex": "Companies must comply with the new safety law."}, {"w": "compile", "ipa": "/kəmˈpaɪl/", "en": "to collect information and put it together in a list, book or report", "vn": "biên soạn, tổng hợp", "ex": "She compiled a list of the most useful household gadgets."}, {"w": "highly desirable food", "ipa": "/ˌhaɪli dɪˈzaɪərəbl ˈfuːd/", "en": "food that many people or animals want very much", "vn": "thực phẩm được ưa chuộng, rất đáng mong muốn", "ex": "Fruit is a highly desirable food for many forest animals."}, {"w": "enclosure", "ipa": "/ɪnˈkləʊʒə(r)/", "en": "an area surrounded by a fence or wall; the act of surrounding something", "vn": "khu rào kín, chuồng; sự rào quanh", "ex": "The monkeys live in a large enclosure at the zoo."}, {"w": "feign", "ipa": "/feɪn/", "en": "to pretend to have a feeling or condition", "vn": "giả vờ", "ex": "He feigned illness so that he did not have to clean the kitchen."}, {"w": "exaggerate", "ipa": "/ɪɡˈzædʒəreɪt/", "en": "to make something seem bigger, better or worse than it really is", "vn": "phóng đại", "ex": "Don't exaggerate: the room was not that dirty."}, {"w": "primate", "ipa": "/ˈpraɪmeɪt/", "en": "an animal of the group that includes monkeys, apes and humans", "vn": "linh trưởng", "ex": "Chimpanzees are primates that live in groups."}, {"w": "innate reflexes", "ipa": "/ɪˌneɪt ˈriːfleksɪz/", "en": "automatic body reactions that you are born with", "vn": "phản xạ bẩm sinh", "ex": "Babies have innate reflexes, such as holding on tightly to a finger."}, {"w": "prerequisite", "ipa": "/ˌpriːˈrekwəzɪt/", "en": "something that must happen or exist before something else can", "vn": "điều kiện tiên quyết", "ex": "Good planning is a prerequisite for a successful project."}, {"w": "polymath", "ipa": "/ˈpɒlimæθ/", "en": "a person who knows a lot about many different subjects", "vn": "người uyên bác, đa tài", "ex": "Leonardo da Vinci was a polymath: he was an artist, scientist and inventor."}, {"w": "repertoire", "ipa": "/ˈrepətwɑː(r)/", "en": "all the skills, songs or behaviours that a person or animal can perform", "vn": "vốn kỹ năng, kho tiết mục", "ex": "The young chimpanzee has a wide repertoire of facial expressions."}, {"w": "rudimentary", "ipa": "/ˌruːdɪˈmentri/", "en": "very basic, simple or not fully developed", "vn": "sơ khai, cơ bản", "ex": "The first robot vacuums were rudimentary and often got stuck."}, {"w": "grunt", "ipa": "/ɡrʌnt/", "en": "a short, low sound made by a person or animal; to make this sound", "vn": "tiếng càu nhàu, tiếng ủn ỉn; càu nhàu", "ex": "The gorilla gave a low grunt to warn the others."}]]];
+const vocabularyData = [];
+groups.forEach(g => g[1].forEach(v => { v.g = g[0]; vocabularyData.push(v); }));
+const totalCardsCount = vocabularyData.length;
+let cardQueue = [], currentCard = null, currentCardIdx = 0, isFlipped = false, hardSeen = {};
+function shuffleArray(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function byW(w) { return vocabularyData.find(v => v.w === w); }
+
+window.onload = function () {
+  renderVocabTable(); initFlashcards(); renderWriting();
+  document.getElementById('item-count').innerText = totalCardsCount + ' Items';
+  document.getElementById('flash-done-text').innerText = 'Awesome! You have reviewed all ' + totalCardsCount + ' vocabulary items.';
+};
+
+let gamesStarted = false;
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('.tab-btn').forEach(btn => { btn.classList.remove('bg-white', 'text-teal-700', 'shadow-sm'); btn.classList.add('text-slate-500'); });
+  document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+  const activeBtn = document.getElementById(`btn-${tabId}`);
+  if (activeBtn) { activeBtn.classList.add('bg-white', 'text-teal-700', 'shadow-sm'); activeBtn.classList.remove('text-slate-500'); }
+  if (tabId === 'game' && !gamesStarted) { gamesStarted = true; gameRound = 1; renderRound(); }
+}
+function unlockAndGo(tab) { document.getElementById(`btn-${tab}`).classList.remove('disabled-tab'); switchTab(tab); }
+
+function speakText(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+}
+function speakIdx(i, event) {
+  if (event) event.stopPropagation();
+  const item = vocabularyData[i];
+  speakText(item.say || item.w.replace(/\(.*?\)/g, '').trim());
+}
+function speakWord(w, event) { if (event) event.stopPropagation(); const v = byW(w); speakText(v && v.say ? v.say : w); }
+
+function renderVocabTable() {
+  let i = 0, html = '';
+  groups.forEach(g => {
+    html += `<tr class="grp"><td colspan="5">${g[0]}</td></tr>`;
+    g[1].forEach(item => {
+      html += `<tr class="hover:bg-teal-50/50 transition">
+        <td class="p-3.5 font-black text-teal-950"><span class="inline-flex items-center gap-2"><button class="audio-btn" onclick="speakIdx(${i})">🔊</button>${item.w}</span></td>
+        <td class="p-3.5 font-mono text-xs text-teal-700">${item.ipa}</td>
+        <td class="p-3.5 text-slate-700">${item.en}</td>
+        <td class="p-3.5 text-slate-700">${item.vn}</td>
+        <td class="p-3.5 italic text-slate-500">${item.ex}</td></tr>`;
+      i++;
+    });
+  });
+  document.getElementById('reference-table-body').innerHTML = html;
+}
+
+/* FLASHCARDS (spaced repetition) */
+function initFlashcards() { cardQueue = shuffleArray(vocabularyData.map((v, i) => i)); hardSeen = {}; updateProgressBar(); showNextCard(); }
+function resetProgress() {
+  document.getElementById('flashcard-container').classList.remove('hidden');
+  document.getElementById('flashcard-success-box').classList.add('hidden');
+  initFlashcards();
+}
+function showNextCard() {
+  if (cardQueue.length === 0) {
+    document.getElementById('flashcard-container').classList.add('hidden');
+    document.getElementById('flashcard-success-box').classList.remove('hidden');
+    return;
+  }
+  currentCardIdx = cardQueue[0]; currentCard = vocabularyData[currentCardIdx]; isFlipped = false;
+  document.getElementById('flashcard-inner').classList.remove('card-flipped');
+  document.getElementById('f-prompt').innerText = currentCard.en;
+  document.getElementById('f-vn').innerText = currentCard.vn;
+  document.getElementById('b-answer').innerText = currentCard.w;
+  document.getElementById('b-ipa').innerText = currentCard.ipa;
+  document.getElementById('b-example').innerText = `"${currentCard.ex}"`;
+  document.getElementById('queue-text').innerText = `${cardQueue.length} card${cardQueue.length > 1 ? 's' : ''}`;
+  updateProgressBar();
+}
+function flipCard() { isFlipped = !isFlipped; document.getElementById('flashcard-inner').classList.toggle('card-flipped', isFlipped); }
+function handleAnkiAction(type) {
+  if (!currentCard) return;
+  const c = cardQueue.shift();
+  if (type === 'again') { cardQueue.splice(Math.min(3, cardQueue.length), 0, c); }
+  else if (type === 'hard' && !hardSeen[c]) { hardSeen[c] = true; cardQueue.splice(Math.min(10, cardQueue.length), 0, c); }
+  showNextCard();
+}
+function updateProgressBar() {
+  const done = totalCardsCount - new Set(cardQueue).size;
+  document.getElementById('progress-bar').style.width = `${Math.round((done / totalCardsCount) * 100)}%`;
+}
+
+/* WORD GAMES */
+let gameRound = 1;
+function renderPills() {
+  const names = ['1 Hangman', '2 Penalty Quiz', '3 Word Board'];
+  document.getElementById('round-pills').innerHTML = names.map((n, i) => {
+    const active = (i + 1) === gameRound, done = (i + 1) < gameRound;
+    const cls = active ? 'bg-teal-600 text-white' : (done ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500');
+    return `<span class="text-xs font-black px-3 py-1.5 rounded-full ${cls}">${done ? '✓ ' : ''}${n}</span>`;
+  }).join('');
+}
+function renderRound() {
+  renderPills();
+  document.getElementById('round-next-btn').classList.add('hidden');
+  if (gameRound === 1) initHM(); else if (gameRound === 2) initPK(); else initBoard();
+}
+function finishRound(msg) {
+  document.getElementById('round-area').innerHTML = `<div class="max-w-md mx-auto text-center space-y-2 py-6"><span class="text-4xl block">🎯</span><p class="text-base font-black text-teal-950">${msg}</p></div>`;
+  const btn = document.getElementById('round-next-btn');
+  btn.innerText = gameRound === 3 ? 'Finish Games ➔' : 'Next Round ➔';
+  btn.classList.remove('hidden');
+}
+function nextRound() {
+  if (gameRound === 3) {
+    document.getElementById('round-next-btn').classList.add('hidden');
+    document.getElementById('games-summary').innerText = `Hangman: ${hmScore}/${hmList.length} words saved. Penalty Quiz: ${pkYou}–${pkOpp}. Word Board: finished in ${bdTurn} turns.`;
+    document.getElementById('games-success-box').classList.remove('hidden');
+    return;
+  }
+  gameRound++; renderRound();
+}
+
+/* shared helpers */
+function POOL() { return vocabularyData.filter(v => !v.w.includes('/')); }
+function sampleN(arr, n) { return shuffleArray([...arr]).slice(0, n); }
+function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function gapSentence(v) { const re = new RegExp(escRe(v.w), 'i'); return re.test(v.ex) ? v.ex.replace(re, '_____') : null; }
+function maskClue(v) {
+  let t = v.en;
+  t = t.replace(new RegExp(escRe(v.w), 'gi'), '_____');
+  v.w.split(/[\s\-()]+/).filter(x => x.length >= 5).forEach(tok => { t = t.replace(new RegExp('\\b' + escRe(tok) + '\\b', 'gi'), '_____'); });
+  return t;
+}
+function makeQ(v) {
+  const others = POOL().filter(x => x.w !== v.w);
+  const same = shuffleArray(others.filter(x => x.g === v.g)), rest = shuffleArray(others.filter(x => x.g !== v.g));
+  const ds = same.concat(rest).slice(0, 3);
+  const types = ['meaning', 'def']; if (gapSentence(v)) types.push('gap', 'gap');
+  const kind = types[Math.floor(Math.random() * types.length)];
+  let prompt, opts;
+  if (kind === 'meaning') { prompt = `Which word or phrase means: “${maskClue(v)}”?`; opts = [v.w, ...ds.map(d => d.w)]; }
+  else if (kind === 'gap') { prompt = `Complete the sentence: “${gapSentence(v)}”`; opts = [v.w, ...ds.map(d => d.w)]; }
+  else { prompt = `What does “${v.w}” mean?`; opts = [v.en, ...ds.map(d => d.en)]; }
+  const correct = opts[0]; opts = shuffleArray(opts);
+  return { v, kind, prompt, opts, ans: opts.indexOf(correct) };
+}
+function optButtons(q, fn) {
+  return q.opts.map((o, i) => `<button onclick="${fn}(${i})" id="qo-${i}" class="cat w-full text-left">${o}</button>`).join('');
+}
+
+/* Round 1: Hangman */
+let hmList = [], hmIdx = 0, hmV = null, hmGot = {}, hmWrong = 0, hmScore = 0, hmDone = false;
+const HM_LIVES = 6;
+function initHM() { hmList = sampleN(POOL().filter(v => v.w.length <= 16), 8); hmIdx = 0; hmScore = 0; loadHM(); }
+function hmSvg() {
+  const parts = ['<circle cx="70" cy="42" r="12" />', '<line x1="70" y1="54" x2="70" y2="88" />', '<line x1="70" y1="62" x2="52" y2="78" />', '<line x1="70" y1="62" x2="88" y2="78" />', '<line x1="70" y1="88" x2="54" y2="112" />', '<line x1="70" y1="88" x2="86" y2="112" />'];
+  return `<svg viewBox="0 0 130 130" width="150" height="150" class="mx-auto" fill="none" stroke-width="4" stroke-linecap="round">
+    <g stroke="#0F766E"><line x1="15" y1="122" x2="115" y2="122"/><line x1="35" y1="122" x2="35" y2="12"/><line x1="35" y1="12" x2="70" y2="12"/><line x1="70" y1="12" x2="70" y2="30"/></g>
+    <g stroke="#F43F5E">${parts.slice(0, hmWrong).join('')}</g></svg>`;
+}
+function loadHM() {
+  if (hmIdx >= hmList.length) { finishRound(`Hangman: you saved ${hmScore} of ${hmList.length} words.`); return; }
+  hmV = hmList[hmIdx]; hmGot = {}; hmWrong = 0; hmDone = false;
+  document.getElementById('round-area').innerHTML = `
+    <div class="max-w-xl mx-auto space-y-4">
+      <p class="text-xs font-black text-slate-500 text-center">Word ${hmIdx + 1} of ${hmList.length} · Saved: ${hmScore}</p>
+      <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4 text-center space-y-1">
+        <p class="text-[11px] font-black text-teal-700 uppercase tracking-widest">${hmV.g.replace('&amp;', '&')}</p>
+        <p class="text-sm md:text-base font-black text-teal-950">${maskClue(hmV)}</p>
+      </div>
+      <div id="hm-fig"></div>
+      <div id="hm-word" class="flex flex-wrap justify-center gap-1.5"></div>
+      <div id="hm-keys" class="flex flex-wrap justify-center gap-1.5"></div>
+      <p id="hm-msg" class="text-center text-sm font-black min-h-[24px]"></p>
+      <div id="hm-next" class="text-center"></div>
+    </div>`;
+  drawHM();
+}
+function drawHM(reveal) {
+  document.getElementById('hm-fig').innerHTML = hmSvg() + `<p class="text-center text-xs font-black text-slate-500">Lives left: ${'❤️'.repeat(HM_LIVES - hmWrong)}${'🖤'.repeat(hmWrong)}</p>`;
+  document.getElementById('hm-word').innerHTML = hmV.w.toLowerCase().split('').map(ch => {
+    if (!/[a-z]/.test(ch)) return ch === ' ' ? '<span class="w-4"></span>' : `<span class="font-black text-teal-900 text-lg">${ch}</span>`;
+    const show = hmGot[ch] || reveal;
+    return `<span class="w-8 h-10 md:w-9 md:h-11 flex items-center justify-center rounded-lg border-b-4 ${show ? (hmGot[ch] ? 'border-emerald-400 bg-emerald-50 text-emerald-800' : 'border-rose-300 bg-rose-50 text-rose-700') : 'border-teal-300 bg-white'} font-black text-lg uppercase">${show ? ch : ''}</span>`;
+  }).join('');
+  document.getElementById('hm-keys').innerHTML = 'abcdefghijklmnopqrstuvwxyz'.split('').map(c => {
+    const used = hmGot[c] === true || hmGot[c] === false;
+    const cls = used ? (hmGot[c] ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-400') : 'bg-amber-50 hover:bg-amber-100 text-amber-900';
+    return `<button onclick="hmGuess('${c}')" ${used || hmDone ? 'disabled' : ''} class="w-8 h-9 rounded-lg border border-amber-200 ${cls} font-black text-sm uppercase cursor-pointer">${c}</button>`;
+  }).join('');
+}
+function hmGuess(c) {
+  if (hmDone || hmGot[c] !== undefined) return;
+  const inWord = hmV.w.toLowerCase().includes(c);
+  hmGot[c] = inWord;
+  if (!inWord) hmWrong++;
+  const letters = [...new Set(hmV.w.toLowerCase().split('').filter(x => /[a-z]/.test(x)))];
+  const won = letters.every(l => hmGot[l] === true), lost = hmWrong >= HM_LIVES;
+  if (won || lost) {
+    hmDone = true; if (won) hmScore++;
+    drawHM(lost);
+    speakText(hmV.say || hmV.w);
+    document.getElementById('hm-msg').innerHTML = won ? `<span class="text-emerald-700">✅ Saved!</span> <span class="text-slate-600 font-medium">${hmV.ex}</span>` : `<span class="text-rose-600">💀 The answer was: <b>${hmV.w}</b></span>`;
+    document.getElementById('hm-next').innerHTML = `<button onclick="hmIdx++;loadHM()" class="px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-black rounded-xl text-xs cursor-pointer">${hmIdx === hmList.length - 1 ? 'See result ➔' : 'Next ➔'}</button>`;
+  } else drawHM();
+}
+
+/* Round 2: Penalty Shootout + Quiz */
+let pkList = [], pkIdx = 0, pkYou = 0, pkOpp = 0, pkQ = null, pkLock = false;
+function initPK() { pkList = sampleN(POOL(), 8); pkIdx = 0; pkYou = 0; pkOpp = 0; loadPK(); }
+function pkScore() { return `<div class="text-center text-sm font-black text-teal-900">⚽ You <span class="text-xl text-emerald-600">${pkYou}</span> – <span class="text-xl text-rose-500">${pkOpp}</span> Keeper team · Kick ${Math.min(pkIdx + 1, pkList.length)} of ${pkList.length}</div>`; }
+function loadPK() {
+  if (pkIdx >= pkList.length) {
+    const r = pkYou > pkOpp ? '🏆 You win' : (pkYou === pkOpp ? '🤝 A draw' : 'Good try');
+    finishRound(`Penalty Quiz: ${r} ${pkYou}–${pkOpp}.`); return;
+  }
+  pkQ = makeQ(pkList[pkIdx]); pkLock = false;
+  document.getElementById('round-area').innerHTML = `
+    <div class="max-w-xl mx-auto space-y-4">
+      ${pkScore()}
+      <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4 text-center"><p class="text-[11px] font-black text-teal-700 uppercase tracking-widest mb-1">Answer correctly to earn a penalty kick</p><p class="text-sm md:text-base font-black text-teal-950">${pkQ.prompt}</p></div>
+      <div id="pk-opts" class="grid gap-2">${optButtons(pkQ, 'pkAnswer')}</div>
+      <div id="pk-pitch"></div>
+      <p id="pk-msg" class="text-center text-sm font-black min-h-[24px]"></p>
+      <div id="pk-next" class="text-center"></div>
+    </div>`;
+}
+function pkNext() { return `<button onclick="pkIdx++;loadPK()" class="px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-black rounded-xl text-xs cursor-pointer">${pkIdx === pkList.length - 1 ? 'Final whistle ➔' : 'Next kick ➔'}</button>`; }
+function pkAnswer(i) {
+  if (pkLock) return; pkLock = true;
+  document.querySelectorAll('#pk-opts button').forEach(b => b.disabled = true);
+  document.getElementById('qo-' + pkQ.ans).classList.add('right');
+  if (pkQ.kind !== 'def') speakText(pkQ.v.say || pkQ.v.w);
+  if (i === pkQ.ans) {
+    document.getElementById('pk-msg').innerHTML = '<span class="text-emerald-700">✅ Correct! Choose where to shoot.</span>';
+    document.getElementById('pk-pitch').innerHTML = `
+      <div class="relative mx-auto bg-emerald-100 rounded-2xl border-4 border-white shadow-inner overflow-hidden" style="max-width:380px;height:190px">
+        <div class="absolute left-4 right-4 top-3 h-24 border-4 border-white rounded-t-xl bg-emerald-50/60"></div>
+        <div id="pk-keeper" class="absolute text-3xl" style="left:50%;top:44px;transform:translateX(-50%);transition:left .5s">🧤</div>
+        <div id="pk-ball" class="absolute text-2xl" style="left:50%;top:150px;transform:translateX(-50%);transition:left .5s,top .5s">⚽</div>
+      </div>
+      <div class="flex justify-center gap-2 mt-3">
+        <button onclick="pkShoot(0)" class="px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-black rounded-xl text-sm cursor-pointer">⬅️ Left</button>
+        <button onclick="pkShoot(1)" class="px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-black rounded-xl text-sm cursor-pointer">⬆️ Centre</button>
+        <button onclick="pkShoot(2)" class="px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-black rounded-xl text-sm cursor-pointer">➡️ Right</button>
+      </div>`;
+  } else {
+    pkOpp++;
+    document.getElementById('qo-' + i).classList.add('bad');
+    document.getElementById('pk-msg').innerHTML = `<span class="text-rose-600">❌ Wrong! The other team scores. ${pkScoreInline()}</span>`;
+    document.getElementById('pk-next').innerHTML = pkNext();
+  }
+}
+function pkScoreInline() { return `(${pkYou}–${pkOpp})`; }
+function pkShoot(side) {
+  if (document.getElementById('pk-next').innerHTML) return;
+  const keeper = Math.floor(Math.random() * 3), X = ['20%', '50%', '80%'];
+  document.getElementById('pk-keeper').style.left = X[keeper];
+  const ball = document.getElementById('pk-ball'); ball.style.left = X[side]; ball.style.top = '60px';
+  document.querySelectorAll('#pk-pitch button').forEach(b => b.disabled = true);
+  const saved = keeper === side;
+  setTimeout(() => {
+    if (saved) document.getElementById('pk-msg').innerHTML = '<span class="text-rose-600">🧤 SAVED! The keeper guessed right.</span>';
+    else { pkYou++; document.getElementById('pk-msg').innerHTML = '<span class="text-emerald-700">⚽ GOAL!!!</span>'; }
+    document.getElementById('pk-next').innerHTML = pkNext();
+  }, 650);
+}
+
+/* Round 3: Word Board */
+const BD_N = 24, BD_BONUS = [4, 10, 16], BD_TRAP = [7, 13, 19];
+let bdPos = 0, bdTurn = 0, bdQ = null, bdLock = false, bdUsed = [];
+function initBoard() { bdPos = 0; bdTurn = 0; bdUsed = []; bdQ = null; drawBoard('Roll the dice to start. Land on a square, answer the question, and reach the finish!'); }
+function bdCell(i) {
+  const row = Math.floor(i / 6), col = row % 2 === 0 ? i % 6 : 5 - (i % 6);
+  const icon = i === 0 ? '🏁' : (i === BD_N - 1 ? '🏆' : (BD_BONUS.includes(i) ? '⭐' : (BD_TRAP.includes(i) ? '🌀' : '')));
+  const here = i === bdPos;
+  return `<div class="rounded-xl border-2 ${here ? 'border-amber-400 bg-amber-100' : (BD_BONUS.includes(i) ? 'border-yellow-300 bg-yellow-50' : (BD_TRAP.includes(i) ? 'border-rose-200 bg-rose-50' : 'border-teal-200 bg-white'))} flex flex-col items-center justify-center text-center p-1 h-14 md:h-16" style="grid-row:${row + 1};grid-column:${col + 1}"><span class="text-[10px] font-black text-slate-400">${i + 1}</span><span class="text-lg leading-none">${here ? '🚀' : icon}</span></div>`;
+}
+function drawBoard(msg) {
+  document.getElementById('round-area').innerHTML = `
+    <div class="max-w-2xl mx-auto space-y-4">
+      <p class="text-center text-xs font-black text-slate-500">Turn ${bdTurn} · Square ${bdPos + 1} of ${BD_N} · ⭐ correct = jump 2 squares · 🌀 wrong = back 4</p>
+      <div class="grid gap-1.5" style="grid-template-columns:repeat(6,1fr)">${Array.from({ length: BD_N }, (_, i) => bdCell(i)).join('')}</div>
+      <div id="bd-q"></div>
+      <p id="bd-msg" class="text-center text-sm font-black min-h-[24px] text-teal-900">${msg || ''}</p>
+      <div id="bd-act" class="text-center"><button onclick="bdRoll()" class="px-8 py-3 bg-teal-600 hover:bg-teal-700 text-white font-black rounded-xl text-sm shadow-sm cursor-pointer">🎲 Roll the dice</button></div>
+    </div>`;
+}
+function bdRoll() {
+  const d = 1 + Math.floor(Math.random() * 6); bdTurn++;
+  bdPos = Math.min(BD_N - 1, bdPos + d);
+  if (bdPos >= BD_N - 1) { drawBoard(`🎲 You rolled ${d}. You reached the finish! 🏆`); finishBoard(); return; }
+  let v; do { v = POOL()[Math.floor(Math.random() * POOL().length)]; } while (bdUsed.includes(v.w) && bdUsed.length < POOL().length - 1);
+  bdUsed.push(v.w); bdQ = makeQ(v); bdLock = false;
+  drawBoard(`🎲 You rolled ${d}. Answer to stay on square ${bdPos + 1}!`);
+  document.getElementById('bd-act').innerHTML = '';
+  document.getElementById('bd-q').innerHTML = `<div class="bg-teal-50 border border-teal-200 rounded-2xl p-4 space-y-3"><p class="text-sm font-black text-teal-950 text-center">${bdQ.prompt}</p><div id="bd-opts" class="grid gap-2">${optButtons(bdQ, 'bdAnswer')}</div></div>`;
+}
+function bdAnswer(i) {
+  if (bdLock) return; bdLock = true;
+  document.querySelectorAll('#bd-opts button').forEach(b => b.disabled = true);
+  document.getElementById('qo-' + bdQ.ans).classList.add('right');
+  if (bdQ.kind !== 'def') speakText(bdQ.v.say || bdQ.v.w);
+  let msg;
+  if (i === bdQ.ans) {
+    if (BD_BONUS.includes(bdPos)) { bdPos = Math.min(BD_N - 1, bdPos + 2); msg = '✅ Correct on a ⭐ square! Jump 2 squares.'; } else msg = '✅ Correct! Stay here.';
+  } else {
+    document.getElementById('qo-' + i).classList.add('bad');
+    const back = BD_TRAP.includes(bdPos) ? 4 : 2; bdPos = Math.max(0, bdPos - back); msg = `❌ Wrong. Back ${back} squares.`;
+  }
+  setTimeout(() => {
+    if (bdPos >= BD_N - 1) { drawBoard('You reached the finish! 🏆'); finishBoard(); return; }
+    drawBoard(msg + ' Roll again!');
+  }, 1300);
+}
+function finishBoard() { document.getElementById('bd-act').innerHTML = `<button onclick="finishRound('Word Board: you reached the finish in ${bdTurn} turns.')" class="px-8 py-3 bg-amber-500 hover:bg-amber-600 text-white font-black rounded-xl text-sm cursor-pointer">Finish ➔</button>`; }
+/* SPEAK AND WRITE */
+const writingTasks = [
+  { title: "Task 1. Part 1: housework and time",
+    note: "Answer both questions in 3 to 4 sentences each. Use at least 2 chips in each answer.",
+    fields: [
+      { q: "Do you like housework? Why or why not?", min: 20, chips: [["tedious", /tedious/i], ["elbow grease", /elbow grease/i], ["spick and span", /spick and span/i], ["bores me to death", /bores? me to death/i], ["put off", /put(s|ting)? off/i], ["last minute", /last minute/i]] },
+      { q: "Are you a time-conscious person?", min: 20, chips: [["time-conscious", /time-?\s?conscious/i], ["tardy", /tardy/i], ["fashionably late", /fashionably late/i], ["run behind schedule", /(run|runs|running|ran) behind schedule/i], ["booked solid", /booked solid/i], ["have a lot on my plate", /a lot on my plate/i]] }
+    ] },
+  { title: "Task 2. Part 2: technology that helps at home",
+    note: "Describe a piece of technology or equipment that helps people with housework. You should say: what it is, how it works, how you know about it, and explain why it is useful.",
+    fields: [{ q: "Write your notes as a short talk (about 1 minute).", min: 55,
+      chips: [["sensor", /sensor/i], ["glide", /glid(e|es|ing|ed)/i], ["steer", /steer/i], ["docking station", /docking station/i], ["trundle back", /trundl(e|es|ing|ed) back/i], ["nimble", /nimble/i], ["predecessor", /predecessor/i], ["rudimentary", /rudimentary/i], ["novelty", /novelty/i], ["compelling", /compelling/i], ["revolutionary", /revolutionary/i]] }] },
+  { title: "Task 3. Part 3: robots and human behaviour",
+    note: "Give an opinion, a reason and an example (3 to 4 sentences each).",
+    fields: [
+      { q: "Do you think robots will do most of our housework in the future?", min: 30, chips: [["revolutionary", /revolutionary/i], ["sensor", /sensor/i], ["rudimentary", /rudimentary/i], ["surveillance", /surveillance/i], ["exacerbate", /exacerbat/i], ["prerequisite", /prerequisite/i], ["abide by", /abid(e|es|ing) by/i]] },
+      { q: "Why do some people exaggerate or pretend when they want to avoid work or study?", min: 30, chips: [["exaggerate", /exaggerat/i], ["feign", /feign/i], ["desperate", /desperate/i], ["motive", /motive/i], ["put off", /put(s|ting)? off/i], ["compelling", /compelling/i], ["comply", /compl(y|ies|ied)/i]] }
+    ] }
+];
+const writingModels = [
+  ["Not really. Housework is a series of tedious tasks, and it bores me to death, so I often put it off until the last minute. However, I do like the feeling when my room is spick and span, so on Sundays I put in some elbow grease.",
+   "Yes, I think I am quite time-conscious. I always set two alarms, and I hate being tardy for class. While I have a lot on my plate this semester, I still try not to run behind schedule."],
+  ["I'd like to talk about a robot vacuum cleaner, which my aunt bought last year. It has a sensor that detects walls and furniture, so it can glide smoothly across the floor and steer around chairs. When the battery is low, it trundles back to its docking station to recharge. Its predecessor was a rudimentary machine that often got stuck, but this one is much more nimble. At first it was a novelty, and the whole family watched it work, but now I find it a compelling way to keep the floor clean. It saves me a lot of time, because I do not need to put in elbow grease every weekend."],
+  ["I think robots will do a large part of it, but not everything. Smart machines are already revolutionary, because they use sensors to clean floors and cut grass, and today's models are much better than the rudimentary ones of ten years ago. However, some tasks, such as folding clothes, are still too difficult. Also, people may worry about surveillance if robots have cameras in the home.",
+   "Some people exaggerate because they are desperate to avoid a task they find tedious. For example, a student might feign a headache so that he does not have to take a test. In many cases, the motive is fear or stress, so I think it is better to talk honestly about the problem than to pretend."]
+];
+function wordCount(t) { const m = t.trim().match(/\S+/g); return m ? m.length : 0; }
+function renderWriting() {
+  document.getElementById('writing-container').innerHTML = writingTasks.map((t, ti) => `
+    <div class="bg-white p-5 rounded-2xl border border-teal-100 shadow-sm space-y-4">
+      <h4 class="text-sm font-black text-teal-900">${t.title}</h4>
+      <p class="text-xs text-slate-600 font-bold">${t.note}</p>
+      ${t.plain ? `<p class="text-xs bg-amber-50 border border-amber-200 rounded-xl p-3 text-slate-700 font-medium"><b>Plain answer:</b> ${t.plain}</p>` : ''}
+      ${t.fields.map((f, fi) => `
+        <div class="space-y-2">
+          <p class="text-xs md:text-sm font-black text-slate-700">${f.q}</p>
+          <div>${f.chips.map((c, k) => `<span id="wchip-${ti}-${fi}-${k}" class="chip">${c[0]}</span>`).join('')}</div>
+          <textarea id="w-${ti}-${fi}" oninput="onWritingInput(${ti},${fi})" rows="4" placeholder="Write here..." class="w-full p-3 bg-teal-50/40 border border-teal-200 rounded-xl text-sm outline-none focus:border-teal-400 font-medium"></textarea>
+          <p id="wc-${ti}-${fi}" class="text-xs font-black text-slate-500">0 words (minimum ${f.min})</p>
+        </div>`).join('')}
+    </div>`).join('');
+}
+function allWritten() {
+  return writingTasks.every((t, ti) => t.fields.every((f, fi) => wordCount(document.getElementById(`w-${ti}-${fi}`).value) >= f.min));
+}
+function onWritingInput(ti, fi) {
+  const f = writingTasks[ti].fields[fi];
+  const text = document.getElementById(`w-${ti}-${fi}`).value;
+  f.chips.forEach((c, k) => document.getElementById(`wchip-${ti}-${fi}-${k}`).classList.toggle('on', c[1].test(text)));
+  const n = wordCount(text), el = document.getElementById(`wc-${ti}-${fi}`);
+  el.innerText = `${n} words (minimum ${f.min})`;
+  el.className = n >= f.min ? 'text-xs font-black text-emerald-600' : 'text-xs font-black text-slate-500';
+  const btn = document.getElementById('writing-model-btn'), ok = allWritten();
+  btn.disabled = !ok;
+  btn.className = ok ? 'text-xs text-teal-600 hover:underline font-black cursor-pointer' : 'text-xs text-slate-400 font-black cursor-not-allowed';
+  btn.innerText = ok ? '👁️ Show suggested answers' : '👁️ Finish all boxes first to unlock suggested answers';
+}
+function toggleWritingModel() {
+  if (!allWritten()) return;
+  const box = document.getElementById('writing-model-box');
+  if (box.classList.contains('hidden')) {
+    box.innerHTML = writingTasks.map((t, ti) => `<div><b>${t.title}</b>${writingModels[ti].map((m, i) => `<p class="mt-1">${t.fields.length > 1 ? `<i>${t.fields[i].q}</i><br>` : ''}${m}</p>`).join('')}</div>`).join('');
+  }
+  box.classList.toggle('hidden');
+}
+</script>
+</body>
+</html>
